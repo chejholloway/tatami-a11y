@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 GitHub Discussions
+    url: https://github.com/chejholloway/tatami-a11y/discussions
+    about: Ask questions, share ideas, or show what you've built
+  - name: 📚 Documentation
+    url: https://tatami-a11y-docs.surge.sh
+    about: Read the full API documentation
+  - name: 🎨 Storybook
+    url: https://tatami-a11y-storybook.surge.sh
+    about: Explore interactive component examples

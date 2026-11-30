@@ -1,0 +1,92 @@
+name: ✨ Feature Request
+description: Suggest a new feature or enhancement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature! Please describe what you'd like to see.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Feature Type
+      description: What kind of feature is this?
+      options:
+        - New Component
+        - New Primitive
+        - Enhancement to Existing Component
+        - Framework Integration
+        - Developer Experience
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this solve?
+      placeholder: I'm always frustrated when...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should this work?
+      placeholder: Add a new Popover component that...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What other solutions did you consider?
+      placeholder: I could use Modal, but it's too heavy for...
+
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API
+      description: What should the API look like?
+      render: typescript
+      placeholder: |
+        import { Popover } from 'tatami-a11y';
+
+        const popover = new Popover({
+          trigger: button,
+          content: panel,
+          placement: 'bottom-start',
+        });
+
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Accessibility Requirements
+      description: What accessibility features are needed?
+      options:
+        - label: Follows WAI-ARIA authoring practices
+        - label: Keyboard navigation required
+        - label: Screen reader support required
+        - label: Focus management required
+        - label: Reduced motion support required
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples in Other Libraries
+      description: Where else is this implemented?
+      placeholder: |
+        - Radix UI: https://www.radix-ui.com/docs/primitives/components/popover
+        - Headless UI: https://headlessui.com/react/popover
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Anything else?
+      placeholder: Use cases, screenshots, mockups

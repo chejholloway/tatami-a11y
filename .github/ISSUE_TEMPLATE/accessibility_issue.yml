@@ -1,0 +1,154 @@
+name: ♿ Accessibility Issue
+description: Report an accessibility problem or WCAG violation
+labels: ["accessibility", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an accessibility issue! These are high priority.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component has the issue?
+      options:
+        - Accordion
+        - Carousel
+        - Combobox
+        - CommandPalette
+        - DatePicker
+        - Dialog
+        - Disclosure
+        - Dropdown
+        - MenuButton
+        - Modal
+        - MultiselectListbox
+        - ReorderableList
+        - Tabs
+        - Toast
+        - Tooltip
+        - TreeView
+        - Shared Primitive
+        - Multiple Components
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How severe is this issue?
+      options:
+        - Critical — Blocks all users of assistive tech
+        - High — Blocks some users or violates WCAG AA
+        - Medium — Usability issue for assistive tech users
+        - Low — Minor inconvenience or best-practice violation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What's wrong?
+      placeholder: Modal doesn't trap focus when opened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: wcag
+    attributes:
+      label: WCAG Criteria
+      description: Which WCAG success criteria are violated?
+      placeholder: |
+        - 2.1.2 No Keyboard Trap (Level A)
+        - 2.4.3 Focus Order (Level A)
+
+  - type: dropdown
+    id: assistive-tech
+    attributes:
+      label: Assistive Technology
+      description: What assistive tech did you use?
+      options:
+        - NVDA (Windows)
+        - JAWS (Windows)
+        - VoiceOver (macOS)
+        - VoiceOver (iOS)
+        - TalkBack (Android)
+        - Keyboard Only (No Screen Reader)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: How to reproduce with assistive tech
+      placeholder: |
+        1. Enable NVDA
+        2. Navigate to modal trigger with Tab
+        3. Press Enter to open modal
+        4. Try to Tab through modal content
+        5. Focus escapes modal
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen?
+      placeholder: Focus should be trapped inside modal
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happens?
+      placeholder: Tab moves focus to page content behind modal
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Your setup
+      value: |
+        - **tatami-a11y version:**
+        - **Screen Reader:** (NVDA 2024.1, VoiceOver macOS 14, etc.)
+        - **Browser:** (Chrome 120, Firefox 115, Safari 17, etc.)
+        - **OS:** (Windows 11, macOS 14, iOS 17, etc.)
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code Sample
+      description: Minimal code to reproduce
+      render: typescript
+      placeholder: |
+        import { Modal } from 'tatami-a11y';
+
+        const modal = new Modal({
+          trigger: btn,
+          modal: dialog,
+        });
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround
+      description: Is there a temporary workaround?
+      placeholder: Manually calling activateFocusTrap() fixes it, but...
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Screenshots, screen reader logs, etc.

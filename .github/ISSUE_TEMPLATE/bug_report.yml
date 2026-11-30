@@ -1,0 +1,122 @@
+name: 🐛 Bug Report
+description: Report a bug or unexpected behavior
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the sections below.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component is affected?
+      options:
+        - Accordion
+        - Carousel
+        - Combobox
+        - CommandPalette
+        - DatePicker
+        - Dialog
+        - Disclosure
+        - Dropdown
+        - MenuButton
+        - Modal
+        - MultiselectListbox
+        - ReorderableList
+        - Tabs
+        - Toast
+        - Tooltip
+        - TreeView
+        - Shared Primitive (announcer, focus trap, etc.)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear description of the bug
+      placeholder: When I open the modal and...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: How can we reproduce this?
+      placeholder: |
+        1. Import Modal from tatami-a11y
+        2. Initialize with { trigger, modal }
+        3. Click the trigger
+        4. Bug occurs
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen?
+      placeholder: Modal should open and trap focus
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happens?
+      placeholder: Modal opens but focus escapes to body
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Your setup
+      value: |
+        - **tatami-a11y version:**
+        - **Framework:** (React, Vue, Svelte, Vanilla JS)
+        - **Browser:** (Chrome 120, Firefox 115, etc.)
+        - **OS:** (Windows 11, macOS 14, etc.)
+        - **Screen Reader:** (NVDA, VoiceOver, JAWS, N/A)
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code Sample
+      description: Minimal code to reproduce
+      render: typescript
+      placeholder: |
+        import { Modal } from 'tatami-a11y';
+
+        const modal = new Modal({
+          trigger: document.getElementById('btn'),
+          modal: document.getElementById('dialog'),
+        });
+
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Accessibility Impact
+      description: Does this affect accessibility?
+      options:
+        - label: This impacts keyboard navigation
+        - label: This impacts screen reader users
+        - label: This impacts focus management
+        - label: This violates WCAG 2.2 AA
+        - label: N/A — not an accessibility issue
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other information?
+      placeholder: Screenshots, error messages, related issues

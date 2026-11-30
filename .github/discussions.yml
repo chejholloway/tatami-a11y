@@ -1,0 +1,40 @@
+# GitHub Discussions Categories Configuration
+#
+# This file defines the categories for GitHub Discussions.
+# Categories help organize conversations by topic.
+
+categories:
+  - name: 💬 General
+    description: General discussion about tatami-a11y
+    emoji: 💬
+    is_answerable: false
+
+  - name: 💡 Ideas
+    description: Share ideas for new features or improvements
+    emoji: 💡
+    is_answerable: false
+
+  - name: 🙋 Q&A
+    description: Ask questions and get help from the community
+    emoji: 🙋
+    is_answerable: true
+
+  - name: 🎨 Show and Tell
+    description: Share projects you've built with tatami-a11y
+    emoji: 🎨
+    is_answerable: false
+
+  - name: ♿ Accessibility
+    description: Discuss accessibility patterns, screen reader testing, WCAG compliance
+    emoji: ♿
+    is_answerable: true
+
+  - name: 🔧 Framework Integration
+    description: Discuss using tatami-a11y with React, Vue, Svelte, and other frameworks
+    emoji: 🔧
+    is_answerable: true
+
+  - name: 📢 Announcements
+    description: Official announcements about releases and updates
+    emoji: 📢
+    is_answerable: false
