@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TodoMVC • tatami-a11y</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="todoapp">
+    <header class="header">
+      <h1>todos</h1>
+      <form id="todo-form" aria-label="Add new todo">
+        <input
+          id="new-todo"
+          class="new-todo"
+          placeholder="What needs to be done?"
+          aria-label="New todo input"
+          autocomplete="off"
+          autofocus
+        >
+      </form>
+    </header>
+
+    <section class="main" id="main" style="display: none;">
+      <input
+        id="toggle-all"
+        class="toggle-all"
+        type="checkbox"
+        aria-label="Mark all todos as complete"
+      >
+      <label for="toggle-all">Mark all as complete</label>
+
+      <ul
+        class="todo-list"
+        id="todo-list"
+        role="list"
+        aria-live="polite"
+        aria-atomic="false"
+      ></ul>
+    </section>
+
+    <footer class="footer" id="footer" style="display: none;">
+      <span class="todo-count" aria-live="polite" aria-atomic="true">
+        <strong id="count">0</strong> <span id="count-text">items</span> left
+      </span>
+
+      <ul class="filters" role="navigation" aria-label="Todo filters">
+        <li>
+          <a href="#/" class="selected" aria-current="page">All</a>
+        </li>
+        <li>
+          <a href="#/active">Active</a>
+        </li>
+        <li>
+          <a href="#/completed">Completed</a>
+        </li>
+      </ul>
+
+      <button
+        class="clear-completed"
+        id="clear-completed"
+        style="display: none;"
+      >
+        Clear completed
+      </button>
+    </footer>
+  </div>
+
+  <footer class="info">
+    <p>Double-click to edit a todo</p>
+    <p>Press <kbd>Enter</kbd> to save, <kbd>Escape</kbd> to cancel</p>
+    <p>Built with <a href="https://github.com/chejholloway/tatami-a11y">tatami-a11y</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "tatami-a11y-dashboard",
+  "version": "1.0.0",
+  "description": "Accessible admin dashboard using Vue + tatami-a11y",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["accessibility", "dashboard", "vue", "tatami-a11y"],
+  "dependencies": {
+    "vue": "^3.5.13",
+    "tatami-a11y": "^1.2.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.3.5"
+  }
+}
