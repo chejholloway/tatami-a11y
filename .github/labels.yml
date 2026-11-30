@@ -1,0 +1,106 @@
+# GitHub Labels Configuration
+# Sync with: https://github.com/crazy-max/ghaction-github-labeler
+
+- name: bug
+  color: "d73a4a"
+  description: "Something isn't working"
+
+- name: enhancement
+  color: "a2eeef"
+  description: "New feature or request"
+
+- name: documentation
+  color: "0075ca"
+  description: "Improvements or additions to documentation"
+
+- name: accessibility
+  color: "7057ff"
+  description: "Accessibility improvements or issues"
+
+- name: testing
+  color: "bfd4f2"
+  description: "Related to testing (unit, integration, E2E)"
+
+- name: performance
+  color: "ff6f00"
+  description: "Performance improvements"
+
+- name: security
+  color: "ee0701"
+  description: "Security vulnerability or improvement"
+
+- name: breaking-change
+  color: "b60205"
+  description: "Breaking change requiring major version bump"
+
+- name: good-first-issue
+  color: "7057ff"
+  description: "Good for newcomers"
+
+- name: help-wanted
+  color: "008672"
+  description: "Extra attention is needed"
+
+- name: question
+  color: "d876e3"
+  description: "Further information is requested"
+
+- name: wontfix
+  color: "ffffff"
+  description: "This will not be worked on"
+
+- name: duplicate
+  color: "cfd3d7"
+  description: "This issue or pull request already exists"
+
+- name: invalid
+  color: "e4e669"
+  description: "This doesn't seem right"
+
+- name: stale
+  color: "fef2c0"
+  description: "No recent activity"
+
+- name: priority
+  color: "d93f0b"
+  description: "High priority"
+
+- name: components
+  color: "1d76db"
+  description: "Related to UI components"
+
+- name: primitives
+  color: "0e8a16"
+  description: "Related to shared primitives"
+
+- name: adapters
+  color: "fbca04"
+  description: "Related to framework adapters"
+
+- name: storybook
+  color: "ff4785"
+  description: "Related to Storybook"
+
+- name: ci
+  color: "0366d6"
+  description: "Related to CI/CD"
+
+- name: dependencies
+  color: "0366d6"
+  description: "Pull requests that update a dependency file"
+
+- name: maintenance
+  color: "fbca04"
+  description: "Chores, refactoring, tooling"
+
+- name: refactoring
+  color: "d4c5f9"
+  description: "Code refactoring"
+
+- name: pinned
+  color: "0e8a16"
+  description: "Pinned issue - exempt from stale bot"
+
+- name: work-in-progress
+  color: "fbca04"
+  description: "PR is not ready for review yet"

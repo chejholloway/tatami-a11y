@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [Unreleased]
+
+### Added
+- Comprehensive documentation (FAQ, Troubleshooting, Migration Guide, Best Practices)
+- Production usage validation and case study infrastructure
+- Performance benchmark CI workflow
+- GitHub automation (auto-labeling, stale management)
+- Security policy and Code of Conduct
+- Developer experience improvements (CodeSandbox/StackBlitz configs)
+- Release checklist and PR templates
+
+### Changed
+- Enhanced README with competitive analysis and performance metrics
+- Improved package.json with 35 comprehensive keywords
+- Updated .gitignore for new project structure
+
+### Fixed
+- README test count accuracy (762 actual tests)
+- package.json assets path
+- Install command examples
+
+---
+
 ### [1.2.2](https://github.com/chejholloway/tatami-a11y/compare/v1.2.1...v1.2.2) (2026-08-04)
 
 ### [1.2.1](https://github.com/chejholloway/tatami-a11y/compare/v1.2.0...v1.2.1) (2026-08-04)
