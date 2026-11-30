@@ -1,0 +1,90 @@
+name: 📊 Performance Benchmarks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'benchmarks/**'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build package
+        run: pnpm run build
+
+      - name: Run bundle size benchmark
+        id: bundle
+        run: |
+          pnpm run bench:bundle
+          echo "size=$(cat benchmarks/results/bundle-size.txt)" >> $GITHUB_OUTPUT
+
+      - name: Run mount time benchmark
+        run: pnpm run bench:mount
+
+      - name: Check for regressions
+        run: |
+          CURRENT_SIZE=${{ steps.bundle.outputs.size }}
+          THRESHOLD=25600  # 25KB in bytes
+
+          if [ "$CURRENT_SIZE" -gt "$THRESHOLD" ]; then
+            echo "❌ Bundle size regression detected!"
+            echo "Current: $(($CURRENT_SIZE / 1024))KB"
+            echo "Threshold: $(($THRESHOLD / 1024))KB"
+            exit 1
+          fi
+
+          echo "✅ Bundle size within threshold"
+          echo "Current: $(($CURRENT_SIZE / 1024))KB"
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const size = ${{ steps.bundle.outputs.size }};
+            const sizeKB = (size / 1024).toFixed(1);
+
+            const body = `## 📊 Performance Benchmark Results
+
+            **Bundle Size:** ${sizeKB} KB (gzip)
+            **Status:** ${size > 25600 ? '❌ Exceeds threshold' : '✅ Within threshold'}
+            **Threshold:** 25 KB
+
+            <details>
+            <summary>View full benchmark output</summary>
+
+            Run \`pnpm run bench\` locally to see detailed results.
+
+            </details>`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });

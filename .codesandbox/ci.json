@@ -1,0 +1,12 @@
+{
+  "sandboxes": [
+    {
+      "title": "Modal Example",
+      "template": "vanilla",
+      "port": 5173,
+      "installCommand": "npm install",
+      "startCommand": "npm run dev"
+    }
+  ],
+  "node": "18"
+}
