@@ -72,4 +72,20 @@ TXTs
 failing-tests.md
 astro-demo/.astro/
 /.astro/
-COMPREHENSIVE_ASSESSMENT.md
+
+# Assessment and planning documents (keep in repo but option to exclude)
+# COMPREHENSIVE_ASSESSMENT.md
+# TATAMI-A11Y-IMPROVEMENT-ROADMAP.md
+
+# Benchmark results
+benchmarks/results/*.txt
+benchmarks/results/*.json
+
+# Example apps build outputs
+examples/**/node_modules/
+examples/**/dist/
+examples/**/.vite/
+examples/**/build/
+examples/**/.next/
+examples/**/.nuxt/
+examples/**/.output/

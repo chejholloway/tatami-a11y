@@ -1,0 +1,119 @@
+name: 🏷️ Auto Label PRs
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Label based on PR title
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title.toLowerCase();
+            const labels = [];
+
+            // Type labels based on conventional commits
+            if (title.includes('feat') || title.includes('✨')) {
+              labels.push('enhancement');
+            }
+            if (title.includes('fix') || title.includes('🐛')) {
+              labels.push('bug');
+            }
+            if (title.includes('docs') || title.includes('📝')) {
+              labels.push('documentation');
+            }
+            if (title.includes('test') || title.includes('🧪')) {
+              labels.push('testing');
+            }
+            if (title.includes('chore') || title.includes('🔧')) {
+              labels.push('maintenance');
+            }
+            if (title.includes('perf') || title.includes('⚡')) {
+              labels.push('performance');
+            }
+            if (title.includes('refactor') || title.includes('♻️')) {
+              labels.push('refactoring');
+            }
+
+            // Accessibility label
+            if (title.includes('a11y') || title.includes('accessibility') || title.includes('♿')) {
+              labels.push('accessibility');
+            }
+
+            // Breaking change label
+            if (title.includes('breaking') || title.includes('💥')) {
+              labels.push('breaking-change');
+            }
+
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                labels: labels
+              });
+            }
+
+      - name: Label based on files changed
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+            });
+
+            const labels = new Set();
+            const filePaths = files.map(f => f.filename);
+
+            // Component-specific labels
+            if (filePaths.some(f => f.includes('src/components/'))) {
+              labels.add('components');
+            }
+            if (filePaths.some(f => f.includes('src/shared/'))) {
+              labels.add('primitives');
+            }
+            if (filePaths.some(f => f.includes('src/adapters/'))) {
+              labels.add('adapters');
+            }
+
+            // Test labels
+            if (filePaths.some(f => f.includes('__tests__/'))) {
+              labels.add('testing');
+            }
+            if (filePaths.some(f => f.includes('stories/'))) {
+              labels.add('storybook');
+            }
+
+            // Docs labels
+            if (filePaths.some(f => f.startsWith('docs/'))) {
+              labels.add('documentation');
+            }
+            if (filePaths.some(f => f === 'README.md')) {
+              labels.add('documentation');
+            }
+
+            // CI/Build labels
+            if (filePaths.some(f => f.startsWith('.github/workflows/'))) {
+              labels.add('ci');
+            }
+            if (filePaths.some(f => f === 'package.json' || f === 'pnpm-lock.yaml')) {
+              labels.add('dependencies');
+            }
+
+            if (labels.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                labels: Array.from(labels)
+              });
+            }
