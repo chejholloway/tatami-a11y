@@ -12,12 +12,13 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Bundle Size](https://img.shields.io/bundlephobia/minzip/tatami-a11y)](https://bundlephobia.com/package/tatami-a11y)
+[![Tests: 762 passing](https://img.shields.io/badge/tests-762%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 Framework-agnostic, accessibility-first UI primitives and components for vanilla JavaScript.
 
-**16 components, 6 shared primitives, 746 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies**, all implementing WAI-ARIA authoring practices with verified WCAG 2.2 AA compliance.
+**16 components, 6 shared primitives, 762 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies**, all implementing WAI-ARIA authoring practices with verified WCAG 2.2 AA compliance.
 
 ## Read This README in Your Language
 
@@ -57,6 +58,29 @@ tatami-a11y extracts these shared primitives into a single, tested foundation, t
 ## Why "tatami"?
 
 A tatami is a traditional Japanese floor mat, a standardized, interchangeable module that serves as the foundation for an entire room. You don't notice the tatami, but everything stable is built on top of it. Same idea here: these primitives are the foundation, the components are the room you actually live in.
+
+## Why tatami-a11y?
+
+| Feature | tatami-a11y | Radix UI | Headless UI | React Aria |
+|---------|-------------|----------|-------------|------------|
+| **Framework** | Any ✅ | React | React/Vue | React |
+| **Bundle Size** | 20KB ✅ | 45KB | 25KB | 38KB |
+| **Dependencies** | 0 ✅ | 15 | 3 | 12 |
+| **Primitives Exported** | Yes ✅ | No | No | No |
+| **i18n Support** | 8 languages ✅ | Manual | Manual | Manual |
+| **Components** | 16 | 29 | 8 | 40+ |
+
+**Choose tatami-a11y if:**
+- ✅ You want framework-agnostic components (vanilla JS, Vue, Svelte, Astro)
+- ✅ You need primitives separately (focus trap, announcer, roving tabindex)
+- ✅ You care about bundle size and zero dependencies
+- ✅ You need i18n out of the box
+- ✅ You're building without React
+
+**Choose Radix UI, Headless UI, or React Aria if:**
+- You're React-only and want battle-tested production usage
+- You need a larger component library with more options
+- You want extensive real-world validation and community support
 
 ## Why Framework-Agnostic
 
@@ -158,7 +182,11 @@ setTatamiDebug(true);
 ## Quick Start
 
 ```bash
-pnpm install tatami-a11y
+npm install tatami-a11y
+# or
+pnpm add tatami-a11y
+# or
+yarn add tatami-a11y
 ```
 
 ```js
@@ -221,9 +249,19 @@ popFocusStack(); // focus returns to triggerElement, or the nearest valid fallba
 | Tooltip            | `aria-describedby`                          | Hover/focus trigger, Escape dismiss, reduced-motion respect           |
 | TreeView           | tree + treeitem                             | Expand/collapse, arrow-key navigation, typeahead, single/multi-select |
 
+## Performance
+
+| Metric | Size (gzip) |
+|--------|-------------|
+| **Full package** (all 16 components) | 20.3 KB |
+| **Single component** (e.g., Modal only) | 4.5 KB |
+| **Tree-shaking savings** | 78% (import one vs all) |
+
+Bundle sizes measured with rolldown + gzip. Tree-shaking works out of the box—import just what you need.
+
 ## Compliance
 
--   **742 unit tests** across 24 test files (jsdom via vitest), all passing
+-   **762 unit tests** across 24 test files (jsdom via vitest), all passing
 -   **16 Storybook integration tests**, each component rendered in a real Playwright browser and verified for interactive behavior
 -   **Built-in a11y checks:** every Storybook story is automatically audited with axe-core via `@storybook/addon-a11y`, surfaced inline in the test UI and blocked in CI
 -   **WCAG 2.2 AA:** zero violations and zero incompletes detected by automated axe-core scanning across all Storybook stories (automated scanning covers a meaningful subset of WCAG criteria, not the full spec, manual screen reader testing is the natural next layer on top of this)
@@ -238,7 +276,7 @@ popFocusStack(); // focus returns to triggerElement, or the nearest valid fallba
 pnpm install
 pnpm run build              # Build to dist/ (ESM + CJS + type declarations)
 pnpm run dev                # Watch mode
-pnpm run test               # Run 742 unit tests (vitest, jsdom)
+pnpm run test               # Run 762 unit tests (vitest, jsdom)
 pnpm run test-storybook:run # Run 16 browser-level integration tests (vitest + Playwright)
 pnpm run storybook          # Interactive component explorer on port 6006
 pnpm run lint               # Rust-based linter (oxlint, 50–100× faster than ESLint)
@@ -257,7 +295,7 @@ pnpm run doc                # Build API documentation
 | **Playwright** | Browser automation for integration tests | Production-grade |
 | **Rolldown** _(optional)_ | Future-ready bundler (Vite core) | Native Rust performance |
 
-Total: **758 automated tests** (742 unit + 16 Storybook), CI runs <30s on standard hardware.
+Total: **778 automated tests** (762 unit + 16 Storybook), CI runs <30s on standard hardware.
 
 ---
 

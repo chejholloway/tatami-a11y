@@ -20,7 +20,7 @@
   "files": [
     "dist",
     "README.md",
-    "shared_a11y_primitives_problem.png"
+    "assets"
   ],
   "repository": {
     "type": "git",
