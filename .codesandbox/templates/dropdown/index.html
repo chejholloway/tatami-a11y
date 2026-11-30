@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tatami-a11y Dropdown Example</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #0066cc;
+      padding-bottom: 0.5rem;
+    }
+
+    .dropdown-trigger {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: 2px solid #0066cc;
+      background: white;
+      color: #0066cc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .dropdown-trigger::after {
+      content: '▼';
+      margin-left: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .dropdown-trigger:hover {
+      background: #0066cc;
+      color: white;
+    }
+
+    .dropdown-trigger:focus {
+      outline: 2px solid #0066cc;
+      outline-offset: 2px;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      min-width: 200px;
+      z-index: 1000;
+      display: none;
+    }
+
+    .dropdown-menu[aria-hidden="false"] {
+      display: block;
+    }
+
+    .dropdown-menu [role="menuitem"] {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .dropdown-menu [role="menuitem"]:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-menu [role="menuitem"]:hover {
+      background: #f0f7ff;
+    }
+
+    .dropdown-menu [role="menuitem"]:focus {
+      background: #e6f2ff;
+      outline: 2px solid #0066cc;
+      outline-offset: -2px;
+    }
+
+    .dropdown-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border: 1px solid #b3d9ff;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 2rem;
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+      color: #0066cc;
+      font-size: 1rem;
+    }
+
+    .info-box ul {
+      margin: 0.5rem 0 0 1.5rem;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Accessible Dropdown Example</h1>
+
+  <p>Click the button or press Enter/Space to open the dropdown menu:</p>
+
+  <div class="dropdown-container">
+    <button id="dropdown-trigger" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+      Actions
+    </button>
+    <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-hidden="true">
+      <div role="menuitem" tabindex="-1" data-action="edit">Edit</div>
+      <div role="menuitem" tabindex="-1" data-action="duplicate">Duplicate</div>
+      <div role="menuitem" tabindex="-1" data-action="archive">Archive</div>
+      <div role="menuitem" tabindex="-1" data-action="delete">Delete</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h3>Accessibility Features:</h3>
+    <ul>
+      <li>✅ Keyboard navigation - Arrow keys move through items</li>
+      <li>✅ Escape key closes menu</li>
+      <li>✅ Click outside closes menu</li>
+      <li>✅ Proper ARIA attributes (role, aria-haspopup, aria-expanded)</li>
+      <li>✅ Focus management - Returns focus to trigger button when closed</li>
+      <li>✅ Screen reader announcements</li>
+    </ul>
+  </div>
+
+  <p id="result" style="margin-top: 2rem; padding: 1rem; background: #f9f9f9; border-radius: 4px;">
+    No action selected yet.
+  </p>
+
+  <script type="module">
+    import { Dropdown } from 'tatami-a11y';
+
+    const dropdown = new Dropdown({
+      trigger: document.getElementById('dropdown-trigger'),
+      menu: document.getElementById('dropdown-menu'),
+      onOpen: () => console.log('Dropdown opened'),
+      onClose: () => console.log('Dropdown closed'),
+    });
+
+    // Handle menu item clicks
+    document.querySelectorAll('[role="menuitem"]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        const action = e.target.getAttribute('data-action');
+        document.getElementById('result').textContent = `Selected action: ${action}`;
+        dropdown.close();
+      });
+    });
+  </script>
+</body>
+</html>

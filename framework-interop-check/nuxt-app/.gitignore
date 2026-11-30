@@ -1,0 +1,12 @@
+# Nuxt
+.nuxt
+.output
+.env
+dist
+
+# Node
+node_modules
+*.log
+
+# System
+.DS_Store

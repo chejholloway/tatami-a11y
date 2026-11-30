@@ -1,0 +1,11 @@
+{
+  "template": "vanilla",
+  "infiniteLoopProtection": true,
+  "hardReloadOnChange": false,
+  "view": "browser",
+  "container": {
+    "port": 3000,
+    "startScript": "serve",
+    "node": "18"
+  }
+}

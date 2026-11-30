@@ -1,0 +1,16 @@
+{
+  "name": "tatami-a11y-modal-example",
+  "version": "1.0.0",
+  "description": "Accessible Modal with tatami-a11y",
+  "main": "index.html",
+  "scripts": {
+    "serve": "serve ."
+  },
+  "keywords": ["accessibility", "modal", "dialog", "aria"],
+  "dependencies": {
+    "tatami-a11y": "^1.2.2"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

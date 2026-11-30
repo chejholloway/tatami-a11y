@@ -1,0 +1,105 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  line-height: 1.6;
+}
+
+h1 {
+  color: #333;
+  border-bottom: 2px solid #0070f3;
+  padding-bottom: 0.5rem;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.test-section {
+  border: 1px solid #ddd;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.test-section h3 {
+  margin-top: 0;
+  color: #0070f3;
+}
+
+button {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #0070f3;
+  background: white;
+  color: #0070f3;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #0070f3;
+  color: white;
+}
+
+button:focus {
+  outline: 2px solid #0070f3;
+  outline-offset: 2px;
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.result:empty::before {
+  content: 'No result yet';
+  color: #999;
+}
+
+[role="menuitem"] {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+[role="menuitem"]:hover {
+  background: #f0f0f0;
+}
+
+/* Toast styles */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 1rem 1.5rem;
+  background: #333;
+  color: white;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.toast[data-variant="info"] {
+  background: #0070f3;
+}
+
+.toast[data-variant="success"] {
+  background: #00a86b;
+}
+
+.toast[data-variant="warning"] {
+  background: #ff8c00;
+}
+
+.toast[data-variant="error"] {
+  background: #d32f2f;
+}

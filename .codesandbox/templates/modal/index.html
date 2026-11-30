@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tatami-a11y Modal Example</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #0066cc;
+      padding-bottom: 0.5rem;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: 2px solid #0066cc;
+      background: white;
+      color: #0066cc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #0066cc;
+      color: white;
+    }
+
+    button:focus {
+      outline: 2px solid #0066cc;
+      outline-offset: 2px;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .backdrop[aria-hidden="false"] {
+      display: block;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 90%;
+      z-index: 1000;
+      display: none;
+    }
+
+    .modal[aria-hidden="false"] {
+      display: block;
+    }
+
+    .modal h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .modal p {
+      color: #666;
+      margin: 1rem 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    .modal-actions button {
+      min-width: 100px;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border: 1px solid #b3d9ff;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 2rem;
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+      color: #0066cc;
+      font-size: 1rem;
+    }
+
+    .info-box ul {
+      margin: 0.5rem 0 0 1.5rem;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Accessible Modal Example</h1>
+
+  <p>Click the button to open an accessible modal dialog:</p>
+
+  <button id="open-modal">Open Modal</button>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <h2 id="modal-title">Welcome to tatami-a11y!</h2>
+    <p>This is an accessible modal dialog following WAI-ARIA best practices.</p>
+    <p>Try the following keyboard shortcuts:</p>
+    <ul>
+      <li><kbd>Tab</kbd> - Move between focusable elements</li>
+      <li><kbd>Escape</kbd> - Close the modal</li>
+      <li>Focus is trapped inside the modal while open</li>
+    </ul>
+    <div class="modal-actions">
+      <button id="cancel">Cancel</button>
+      <button id="save">Save Changes</button>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h3>Accessibility Features:</h3>
+    <ul>
+      <li>✅ Focus trap - Tab cycles through modal elements only</li>
+      <li>✅ Focus restoration - Returns focus to trigger button when closed</li>
+      <li>✅ Escape key closes modal</li>
+      <li>✅ Backdrop click closes modal</li>
+      <li>✅ Proper ARIA attributes (role, aria-modal, aria-labelledby)</li>
+      <li>✅ Screen reader announcements</li>
+    </ul>
+  </div>
+
+  <script type="module">
+    import { Modal } from 'tatami-a11y';
+
+    const modal = new Modal({
+      trigger: document.getElementById('open-modal'),
+      modal: document.getElementById('modal'),
+      backdrop: document.getElementById('backdrop'),
+      onOpen: () => console.log('Modal opened'),
+      onClose: () => console.log('Modal closed'),
+    });
+
+    // Close buttons
+    document.getElementById('cancel').addEventListener('click', () => modal.close());
+    document.getElementById('save').addEventListener('click', () => {
+      alert('Changes saved!');
+      modal.close();
+    });
+  </script>
+</body>
+</html>

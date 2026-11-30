@@ -15,6 +15,11 @@
       "types": "./dist/adapters/tatami.d.ts",
       "import": "./dist/adapters/tatami.mjs",
       "require": "./dist/adapters/tatami.js"
+    },
+    "./adapters/angular": {
+      "types": "./dist/adapters/angular.d.ts",
+      "import": "./dist/adapters/angular.mjs",
+      "require": "./dist/adapters/angular.js"
     }
   },
   "files": [

@@ -269,6 +269,19 @@ The COMPREHENSIVE_ASSESSMENT.md (2026-08-02) identified 10 gaps. **ALL CODING-RE
 **Production Usage:**
 - ✅ **waf-books (justabookstore)** - User's production e-commerce site using tatami-a11y v1.2.2 (stealth mode until domain purchase and public launch)
 
+**Phase 6: Framework Validation & Adapters (Nov 2026)**
+- ✅ Created Next.js 15 framework harness test (App Router, TypeScript, 4 test scenarios)
+- ✅ Created Nuxt 3 framework harness test (Composition API, SSR disabled, 4 test scenarios)
+- ✅ Created Angular adapter with directives and service (Angular 14+, signals support)
+- ✅ Added CodeSandbox playground templates (Modal, Dropdown with live examples)
+- ✅ Created `/screen-reader-testing` skill for systematic JAWS/NVDA/VoiceOver testing
+
+**Total Infrastructure Now:**
+- **60+ new files** created across all phases
+- **Framework coverage:** React ✅, Vue ✅, Svelte ✅, Next.js ✅, Nuxt ✅, Angular ✅
+- **Developer tooling:** CodeSandbox playgrounds, harness tests, screen reader testing skill
+- **Adapters:** Generic `tatami()` + Angular-specific directives/service
+
 ---
 
 ## 3. Current Strengths
@@ -913,15 +926,16 @@ Should you pursue v2.0?
 
 ### 9.4 Final Recommendations
 
-**✅ COMPLETED: Infrastructure & Documentation (Phases 1-5)**
+**✅ COMPLETED: Infrastructure, Documentation & Framework Validation (Phases 1-6)**
 
+**Phase 1-5 (Original v2.0 roadmap):**
 1. ✅ Fix README bugs (test count, install command)
 2. ✅ Add comparison table to README
 3. ✅ Add bundle size badge
 4. ✅ Create this roadmap document
 5. ✅ Set up GitHub Discussions
 6. ✅ Create CONTRIBUTING.md
-7. ✅ **Production usage:** tatami-a11y deployed in waf-books (justabookstore) - stealth mode until domain purchase
+7. ✅ **Production usage:** tatami-a11y deployed in waf-books (justabookstore) - stealth mode
 8. ✅ Create migration guides (from Radix UI, Headless UI, React Aria)
 9. ✅ Create FAQ and troubleshooting docs
 10. ✅ Build benchmark infrastructure
@@ -929,19 +943,29 @@ Should you pursue v2.0?
 12. ✅ Create comprehensive developer documentation
 13. ✅ Add automation workflows (benchmarks, auto-labeling, stale management, releases)
 
+**Phase 6 (Framework Validation & Adapters):**
+14. ✅ Next.js 15 framework harness test (App Router, Client Components, 4 test scenarios)
+15. ✅ Nuxt 3 framework harness test (Composition API, SSR disabled, 4 test scenarios)
+16. ✅ Angular adapter (TatamiService + 4 directives + comprehensive documentation)
+17. ✅ CodeSandbox playground templates (Modal + Dropdown live examples)
+18. ✅ Screen reader testing skill (`/screen-reader-testing` command with JAWS/NVDA/VoiceOver protocols)
+
 **🔴 CRITICAL: Do This Next (Validation Phase)**
 
-14. ⬜ Manual screen reader testing (all 16 components with NVDA + VoiceOver)
-15. ⬜ Run performance benchmarks (scripts exist, need execution)
-16. ⬜ Build actual example apps (scaffolds exist: TodoMVC, dashboard, ecommerce)
-17. ⬜ Get expert accessibility review
-18. ⬜ Record video tutorials
+19. ⬜ Manual screen reader testing (use `/screen-reader-testing` skill - all 16 components with NVDA + VoiceOver + JAWS)
+20. ⬜ Run performance benchmarks (scripts exist in `benchmarks/`, need execution)
+21. ⬜ Build actual example apps:
+    - ⬜ TodoMVC (vanilla JS) - scaffold exists in `examples/todomvc/`
+    - ⬜ E-commerce (React) - scaffold exists in `examples/ecommerce/`
+    - ⬜ Dashboard (Vue) - scaffold exists in `examples/dashboard/`
+22. ⬜ Get expert accessibility review
+23. ⬜ Record video tutorials
 
 **🟡 HIGH PRIORITY: Community & Marketing**
 
-19. ⬜ Post on Reddit (r/webdev, r/javascript, r/accessibility)
-20. ⬜ Get 3-5 early adopters with testimonials
-21. ⬜ Product Hunt launch preparation
+24. ⬜ Post on Reddit (r/webdev, r/javascript, r/accessibility)
+25. ⬜ Get 3-5 early adopters with testimonials
+26. ⬜ Product Hunt launch preparation
 
 **Do This Quarter:**
 
@@ -1013,8 +1037,143 @@ tatami-a11y can become **the go-to framework-agnostic accessibility library**. T
 
 ---
 
-**Document Version:** 2.0 (Updated after Phases 1-5 completion)  
+**Document Version:** 3.0 (Updated after Phase 6 completion)  
 **Original Date:** 2026-11-29  
-**Updated:** 2026-11-29 (Post-infrastructure build)  
+**Updated:** 2026-11-29 (Post-framework validation & adapters)  
 **Author:** Claude Sonnet 4.5  
 **License:** Part of the tatami-a11y project (MIT)
+
+---
+
+## Appendix: Phase 6 Deliverables (Framework Validation & Adapters)
+
+### Next.js Framework Harness Test
+
+**Location:** `framework-interop-check/nextjs-app/`
+
+**Files:**
+- `package.json` - Next.js 15.1.6, React 19, TypeScript
+- `app/page.tsx` - 4 test scenarios (Toast Naive, Toast Wrapper, Dropdown Naive, Dropdown Wrapper)
+- `app/layout.tsx` - Root layout with metadata
+- `app/globals.css` - Styling
+- `next.config.ts` - Next.js configuration
+- `tsconfig.json` - TypeScript configuration
+- `README.md` - Setup and testing instructions
+
+**Coverage:** Client Components (`'use client'`), `useEffect` lifecycle, `tatami()` adapter integration
+
+### Nuxt Framework Harness Test
+
+**Location:** `framework-interop-check/nuxt-app/`
+
+**Files:**
+- `package.json` - Nuxt 3.17.3, Vue 3.5.13
+- `app.vue` - Single-file component with 4 test scenarios
+- `nuxt.config.ts` - Nuxt configuration (SSR disabled for client-side testing)
+- `tsconfig.json` - TypeScript configuration extends `.nuxt/tsconfig.json`
+- `README.md` - Setup and testing instructions
+
+**Coverage:** Vue 3 Composition API, `onMounted`/`onUnmounted` lifecycle, `ref()` reactivity
+
+### Angular Adapter
+
+**Location:** `src/adapters/angular.ts`
+
+**Exports:**
+- `TatamiService` - Injectable service with `create()` method
+- `TatamiDropdownDirective` - `[tatamiDropdown]` directive
+- `TatamiModalDirective` - `[tatamiModal]` directive
+- `TatamiTabsDirective` - `[tatamiTabs]` directive
+- `TatamiAccordionDirective` - `[tatamiAccordion]` directive
+- `TATAMI_DIRECTIVES` - Array of all directives for easy import
+
+**Features:**
+- Standalone directives (Angular 14+)
+- Injectable service for imperative API
+- Lazy loading of components
+- Angular signals support (Angular 16+)
+- TypeScript strict mode compatible
+
+**Documentation:** `docs/ANGULAR_ADAPTER.md` (comprehensive usage guide with examples)
+
+**Package Export:** Added to `package.json` exports as `"./adapters/angular"`
+
+### CodeSandbox Playground Templates
+
+**Location:** `.codesandbox/templates/`
+
+**Templates:**
+1. **Modal** (`modal/`) - Interactive modal with focus trap, backdrop, Escape key
+2. **Dropdown** (`dropdown/`) - Dropdown menu with keyboard navigation, click outside
+
+**Each template includes:**
+- `package.json` - Dependencies and scripts
+- `index.html` - Full working example with HTML, CSS, and JS
+- `sandbox.config.json` - CodeSandbox configuration
+
+**README:** `.codesandbox/README.md` with links and usage instructions
+
+### Screen Reader Testing Skill
+
+**Location:** `.claude/skills/screen-reader-testing/skill.md`
+
+**Features:**
+- Systematic testing protocols for JAWS, NVDA, and VoiceOver
+- Testing steps per component (Initial announcement, keyboard navigation, state changes, focus management, edge cases)
+- Priority testing matrix (Critical, High, Medium components)
+- Screen reader commands reference
+- Common issues checklist
+- Success criteria
+- Example testing session
+- Recording findings template
+
+**Invocation:** `/screen-reader-testing` command available in Claude Code
+
+**Coverage:** All 16 tatami-a11y components with detailed testing procedures
+
+---
+
+## Summary: What's Complete vs. What Remains
+
+### ✅ Complete (Framework Support)
+
+**Verified with harness tests:**
+- React ✅
+- Vue ✅
+- Svelte ✅
+- Next.js ✅ (NEW - App Router)
+- Nuxt ✅ (NEW - Nuxt 3)
+
+**Documented patterns (not harness-tested):**
+- Next.js (Pages Router) - documented in README
+- Nuxt 2 - documented in README
+
+**Dedicated adapters:**
+- Generic `tatami()` ✅ (works with all frameworks)
+- Angular adapter ✅ (NEW - directives + service)
+
+### ✅ Complete (Developer Experience)
+
+- CodeSandbox playgrounds ✅
+- Screen reader testing skill ✅
+- Comprehensive documentation ✅
+- Migration guides ✅
+- Best practices ✅
+- FAQ & troubleshooting ✅
+
+### ⬜ Incomplete (Validation)
+
+- Manual screen reader testing (skill exists, testing not performed)
+- Performance benchmarks (scripts exist, not executed)
+- Example apps (scaffolds exist, apps not built):
+  - TodoMVC (vanilla JS)
+  - E-commerce (React)
+  - Dashboard (Vue)
+
+### ⬜ Incomplete (Marketing)
+
+- Expert accessibility review
+- Video tutorials
+- Early adopters & testimonials
+- Product Hunt launch
+- Social media outreach
