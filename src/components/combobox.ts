@@ -71,6 +71,7 @@ export class Combobox {
   private inputKeydownHandler: (e: KeyboardEvent) => void = (e) => this.handleInputKeyDown(e);
   private listboxClickHandler: (e: MouseEvent) => void = (e) => this.handleListboxClick(e);
   private documentClickHandler: (e: MouseEvent) => void = (e) => this.handleDocumentClick(e);
+  private mutationObserver?: MutationObserver;
 
   /**
    * @param options - Configuration options for the combobox
@@ -94,13 +95,8 @@ export class Combobox {
     this.listbox.setAttribute("role", "listbox");
     this.listbox.setAttribute("aria-hidden", "true");
 
-    this.options = Array.from(this.listbox.querySelectorAll('[role="option"]'));
-
-    this.options.forEach((option, index) => {
-      option.setAttribute("aria-selected", "false");
-      option.dataset.index = index.toString();
-      option.dataset.value = option.textContent || "";
-    });
+    this.queryOptions();
+    this.initializeMutationObserver();
 
     this.input.addEventListener("input", this.inputInputHandler);
     this.input.addEventListener("keydown", this.inputKeydownHandler);
@@ -108,6 +104,32 @@ export class Combobox {
     document.addEventListener("click", this.documentClickHandler);
 
     this.hideListbox();
+  }
+
+  private queryOptions(): void {
+    this.options = Array.from(this.listbox.querySelectorAll('[role="option"]'));
+
+    this.options.forEach((option, index) => {
+      option.setAttribute("aria-selected", "false");
+      option.dataset.index = index.toString();
+      option.dataset.value = option.textContent || "";
+    });
+  }
+
+  private initializeMutationObserver(): void {
+    this.mutationObserver = new MutationObserver(() => {
+      this.queryOptions();
+      if (this.isOpen) {
+        const query = this.input.value;
+        this.filterOptions(query);
+      }
+    });
+
+    this.mutationObserver.observe(this.listbox, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
   }
 
   private handleInput(): void {
@@ -313,6 +335,7 @@ export class Combobox {
     this.input.removeEventListener("keydown", this.inputKeydownHandler);
     this.listbox.removeEventListener("click", this.listboxClickHandler);
     document.removeEventListener("click", this.documentClickHandler);
+    this.mutationObserver?.disconnect();
 
     if (this.isOpen) {
       this.close();
