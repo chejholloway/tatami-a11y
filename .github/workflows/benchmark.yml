@@ -21,31 +21,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install
 
       - name: Build package
-        run: pnpm run build
+        run: bun run build
 
       - name: Run bundle size benchmark
         id: bundle
         run: |
-          pnpm run bench:bundle
+          bun run bench:bundle
           echo "size=$(cat benchmarks/results/bundle-size.txt)" >> $GITHUB_OUTPUT
 
       - name: Run mount time benchmark
-        run: pnpm run bench:mount
+        run: bun run bench:mount
 
       - name: Check for regressions
         run: |
@@ -79,7 +71,7 @@ jobs:
             <details>
             <summary>View full benchmark output</summary>
 
-            Run \`pnpm run bench\` locally to see detailed results.
+            Run \`bun run bench\` locally to see detailed results.
 
             </details>`;
 

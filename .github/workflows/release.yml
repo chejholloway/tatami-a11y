@@ -24,28 +24,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install
 
       - name: Run tests
-        run: pnpm run test
+        run: bun run test
 
       - name: Run type check
-        run: pnpm run typecheck
+        run: bun run typecheck
 
       - name: Build package
-        run: pnpm run build
+        run: bun run build
 
       - name: Extract version from tag
         id: extract_version
@@ -74,12 +66,12 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Deploy Storybook
-        run: pnpm run deploy:storybook
+        run: bun run deploy:storybook
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
 
       - name: Deploy Docs
-        run: pnpm run deploy:docs
+        run: bun run deploy:docs
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
 
