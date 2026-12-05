@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "nuxt": "^3.17.3",
-    "tatami-a11y": "^1.2.2",
+    "tatami-a11y": "^2.0.0",
     "vue": "^3.5.13"
   },
   "devDependencies": {

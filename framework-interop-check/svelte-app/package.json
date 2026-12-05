@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "svelte": "^5.31.0",
-    "tatami-a11y": "^1.0.6"
+    "tatami-a11y": "^2.0.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^5.0.1",

@@ -12,7 +12,7 @@ Migrating to tatami-a11y from other accessibility libraries.
 |---------|----------|-------------|
 | **Framework** | React only | Framework-agnostic |
 | **API Style** | React components | Class-based + `tatami()` adapter |
-| **Bundle** | 45KB (all) | 20.3KB (all) |
+| **Bundle** | 45KB (all) | 22.5KB (all) |
 | **Primitives** | Not exported | Exported (use separately) |
 
 ### Migration Steps
@@ -91,7 +91,7 @@ function MyModal() {
 |---------|-------------|-------------|
 | **Framework** | React, Vue | Any framework |
 | **API Style** | Framework components | Class-based |
-| **Bundle** | 25KB | 20.3KB |
+| **Bundle** | 25KB | 22.5KB |
 | **Vue Support** | Vue 3 only | Any version via `tatami()` |
 
 ### Migration Steps (React)
@@ -158,7 +158,7 @@ function MyDropdown() {
 |---------|------------|-------------|
 | **Framework** | React only | Framework-agnostic |
 | **API Style** | Hooks | Class-based |
-| **Bundle** | 38KB | 20.3KB |
+| **Bundle** | 38KB | 22.5KB |
 | **Complexity** | High (many hooks) | Lower (one adapter) |
 
 ### Migration Steps
@@ -229,7 +229,7 @@ function MyModal({ isOpen, onClose }) {
 - **Modern:** No jQuery dependency
 - **Accessible:** WAI-ARIA compliant out of the box
 - **Framework-ready:** Works with React/Vue/Svelte
-- **Lightweight:** 20.3KB vs 80KB+ (jQuery UI)
+- **Lightweight:** 22.5KB vs 80KB+ (jQuery UI)
 
 ### Migration Steps
 
@@ -383,7 +383,7 @@ Headless UI and Radix UI have transition helpers. tatami-a11y respects `prefers-
 
 ## Migration Checklist
 
-- [ ] Install tatami-a11y (`npm install tatami-a11y`)
+- [ ] Install tatami-a11y (`npm install tatami-a11y@^2.0.0`)
 - [ ] Import components and `tatami()` adapter
 - [ ] Replace declarative components with refs + `useEffect`/`onMounted`
 - [ ] Add cleanup via `ctrl.destroy()`

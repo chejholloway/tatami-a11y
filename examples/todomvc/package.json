@@ -10,7 +10,7 @@
   },
   "keywords": ["accessibility", "todomvc", "tatami-a11y", "vanilla-js"],
   "dependencies": {
-    "tatami-a11y": "^1.2.2"
+    "tatami-a11y": "^2.0.0"
   },
   "devDependencies": {
     "vite": "^6.3.5"

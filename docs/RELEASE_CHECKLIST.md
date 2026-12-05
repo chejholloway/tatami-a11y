@@ -28,8 +28,8 @@ Pre-release validation for tatami-a11y v2.0 and beyond.
   - Single component < 5KB (gzip)
   - Component mount time < 2ms (warm)
 - [ ] Verify tree-shaking works
-  - Import single component → ~4.5KB
-  - Import all 16 components → ~20.3KB
+  - Import single component → ~4.9KB
+  - Import all 16 components → ~22.5KB
 - [ ] No performance regressions vs previous version
 
 ---

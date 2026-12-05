@@ -1,19 +1,17 @@
 # tatami-a11y v2.0 Readiness Assessment
 
-**Assessment Date:** 2026-11-30  
-**Current Version:** 1.2.2  
-**Target Version:** 2.0.0  
-**Status:** READY TO LAUNCH (with validation roadmap)
+- **Assessment Date:** 2026-11-30
+- **Current Version:** 2.0.0
+- **Target Version:** 2.0.0
+- **Status:** RELEASED (tagged `v2.0.0`; post-launch validation continues)
 
 ---
 
 ## Executive Summary
 
-**tatami-a11y is ready for v2.0 launch.**
+**tatami-a11y v2.0.0 has been tagged and released from the development branch.**
 
-All infrastructure, documentation, framework validation, and example applications are complete. The library is production-validated (deployed in waf-books) and technically excellent. Manual validation tasks (screen reader testing, performance benchmarks) can proceed iteratively post-launch.
-
-**Recommendation:** Launch v2.0 now with transparent disclosure of validation status and clear roadmap for remaining validation tasks.
+All infrastructure, documentation, framework validation, and example applications are complete. The library is production-validated (deployed in waf-books) and technically excellent. Manual validation tasks (screen reader testing, performance benchmarks) continue iteratively post-launch.
 
 ---
 
@@ -247,7 +245,7 @@ All infrastructure, documentation, framework validation, and example application
 **Advantages:**
 - Framework-agnostic (Radix is React-only)
 - Zero dependencies (Radix has 15)
-- Smaller bundle (20KB vs 45KB)
+- Smaller bundle (22.5KB vs 45KB)
 - Primitives exported separately
 
 **Disadvantages:**
@@ -260,7 +258,7 @@ All infrastructure, documentation, framework validation, and example application
 **Advantages:**
 - Framework-agnostic (Headless is React/Vue)
 - Zero dependencies (Headless has 3)
-- Smaller bundle (20KB vs 25KB)
+- Smaller bundle (22.5KB vs 25KB)
 - i18n built-in (8 languages)
 
 **Disadvantages:**
@@ -273,7 +271,7 @@ All infrastructure, documentation, framework validation, and example application
 **Advantages:**
 - Framework-agnostic (React Aria is React-only)
 - Zero dependencies (React Aria has 12)
-- Smaller bundle (20KB vs 38KB)
+- Smaller bundle (22.5KB vs 38KB)
 - Simpler API
 
 **Disadvantages:**
@@ -365,17 +363,14 @@ All infrastructure, documentation, framework validation, and example application
 
 ## Conclusion
 
-**tatami-a11y is ready for v2.0.**
+**tatami-a11y v2.0.0 is released.**
 
-The library is technically excellent, production-validated, and comprehensively documented. Manual validation tasks (screen reader testing, performance benchmarks, expert review) can proceed iteratively post-launch without blocking release.
+The library is technically excellent, production-validated, and comprehensively documented. Manual validation tasks (screen reader testing, performance benchmarks, expert review) continue iteratively post-launch.
 
-**Launch with confidence.** Be transparent about validation roadmap. Engage community actively. Fix issues iteratively. Build adoption gradually.
-
-**The foundation is solid. The time is now.**
+**The foundation is solid. The v2 line is live.**
 
 ---
 
-**Assessment:** READY TO LAUNCH  
-**Confidence:** HIGH  
-**Recommended Action:** Launch v2.0 this week  
-**Validation Roadmap:** 3-6 months post-launch
+- **Assessment:** RELEASED
+- **Confidence:** HIGH
+- **Validation Roadmap:** 3-6 months post-launch

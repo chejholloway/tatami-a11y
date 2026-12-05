@@ -42,12 +42,20 @@
   "engines": {
     "node": ">=18"
   },
+  "peerDependencies": {
+    "@angular/core": ">=14"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    }
+  },
   "sideEffects": false,
   "scripts": {
     "build-storybook": "storybook build -c .storybook",
     "build:rolldown": "rolldown -c rolldown.config.mjs",
     "build:surge": "node scripts/build-surge.mjs",
-    "build": "tsup src/index.ts src/adapters/tatami.ts --format esm,cjs --dts --clean --tsconfig config/tsconfig.json && pnpm run build:surge",
+    "build": "tsup src/index.ts src/adapters/tatami.ts src/adapters/angular.ts --format esm,cjs --dts --clean --external @angular/core --tsconfig config/tsconfig.json && node scripts/build-surge.mjs",
     "bench:bundle": "node benchmarks/bundle-size.mjs",
     "bench:mount": "node benchmarks/mount-time.mjs",
     "bench": "pnpm run bench:bundle && pnpm run bench:mount",
@@ -57,9 +65,9 @@
     "deploy:storybook": "node scripts/build-surge.mjs storybook && node scripts/deploy.mjs storybook",
     "deploy": "node scripts/deploy.mjs",
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch --tsconfig config/tsconfig.json",
-    "doc:api": "typedoc --out docs/api src/index.ts src/adapters/tatami.ts --tsconfig config/tsconfig.json --hideGenerator --disableSources --excludeExternals",
+    "doc:api": "typedoc --out docs/api src/index.ts src/adapters/tatami.ts src/adapters/angular.ts --tsconfig config/tsconfig.json --hideGenerator --disableSources --excludeExternals",
     "doc:serve": "http-server docs/api -p 3001 -o",
-    "doc": "pnpm run doc:api && docusaurus build --config config/docusaurus.config.cjs",
+    "doc": "npm run doc:api && docusaurus build --config config/docusaurus.config.cjs",
     "format": "oxfmt \"src/**/*.ts\" \"demo/**/*.html\" \"demo/**/*.css\" \"scripts/**/*.{js,mjs}\" \"*.md\"",
     "lint-staged": "lint-staged",
     "lint:type-aware": "oxlint --type-aware -c config/oxlintrc.json src/",

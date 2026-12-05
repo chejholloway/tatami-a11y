@@ -108,13 +108,13 @@ pnpm dev
 
 ## Live Demos
 
-🚀 **Coming Soon:** Live deployments to Surge
+The example apps are not deployed yet. Planned Surge subdomains:
 
 - **TodoMVC:** [https://tatami-a11y-todomvc.surge.sh](https://tatami-a11y-todomvc.surge.sh)
 - **E-Commerce:** [https://tatami-a11y-ecommerce.surge.sh](https://tatami-a11y-ecommerce.surge.sh)
 - **Dashboard:** [https://tatami-a11y-dashboard.surge.sh](https://tatami-a11y-dashboard.surge.sh)
 
-To deploy:
+To deploy an example:
 ```bash
 cd examples/todomvc
 pnpm build
@@ -201,10 +201,10 @@ examples/
 
 ## Technical Details
 
-**Build tool:** Vite 6.3.5  
-**Package manager:** pnpm (or npm/yarn)  
-**Node version:** 18+  
-**tatami-a11y:** ^1.2.2  
+- **Build tool:** Vite 6.3.5
+- **Package manager:** pnpm (or npm/yarn)
+- **Node version:** 18+
+- **tatami-a11y:** ^2.0.0
 
 ---
 

@@ -190,7 +190,7 @@ export class TatamiDropdownDirective implements OnInit, OnDestroy {
 
   async ngOnInit() {
     // Lazy-load Dropdown component
-    const { Dropdown } = await import('tatami-a11y');
+    const { Dropdown } = await import('../index.js');
     this.ctrl = this.tatami.create(Dropdown, this.options);
   }
 
@@ -233,7 +233,7 @@ export class TatamiModalDirective implements OnInit, OnDestroy {
   };
 
   async ngOnInit() {
-    const { Modal } = await import('tatami-a11y');
+    const { Modal } = await import('../index.js');
     this.ctrl = this.tatami.create(Modal, this.options);
   }
 
@@ -277,7 +277,7 @@ export class TatamiTabsDirective implements OnInit, OnDestroy {
   };
 
   async ngOnInit() {
-    const { Tabs } = await import('tatami-a11y');
+    const { Tabs } = await import('../index.js');
     this.ctrl = this.tatami.create(Tabs, this.options);
   }
 
@@ -319,7 +319,7 @@ export class TatamiAccordionDirective implements OnInit, OnDestroy {
   };
 
   async ngOnInit() {
-    const { Accordion } = await import('tatami-a11y');
+    const { Accordion } = await import('../index.js');
     this.ctrl = this.tatami.create(Accordion, this.options);
   }
 

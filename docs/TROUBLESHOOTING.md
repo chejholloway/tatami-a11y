@@ -29,7 +29,7 @@ npm ERR! 404 Not Found - GET https://registry.npmjs.org/tatami-a11y
 1. Check spelling: `tatami-a11y` (not `tatami-accessibility`, `tatami-ally`, etc.)
 2. Verify npm registry: `npm config get registry` (should be https://registry.npmjs.org/)
 3. Clear npm cache: `npm cache clean --force`
-4. Try with explicit registry: `npm install tatami-a11y --registry=https://registry.npmjs.org/`
+4. Try with explicit registry: `npm install tatami-a11y@^2.0.0 --registry=https://registry.npmjs.org/`
 
 ---
 
@@ -37,7 +37,7 @@ npm ERR! 404 Not Found - GET https://registry.npmjs.org/tatami-a11y
 
 **Symptoms:**
 ```
-npm WARN tatami-a11y@1.2.2 requires a peer of typescript@>=5.0.0
+npm WARN tatami-a11y@2.0.0 requires a peer of typescript@>=5.0.0
 ```
 
 **Solutions:**
@@ -59,7 +59,7 @@ import { Modal } from 'tatami-a11y';
 
 **Solutions:**
 1. Verify installation: `npm list tatami-a11y`
-2. Reinstall: `npm install tatami-a11y`
+2. Reinstall: `npm install tatami-a11y@^2.0.0`
 3. Check `node_modules`: `ls node_modules | grep tatami`
 4. Restart dev server after installing
 
@@ -368,7 +368,7 @@ ctrl.open(); // Now TypeScript knows about .open()
 
 **Symptoms:**
 ```
-Bundle size: 45KB (expected ~20KB)
+Bundle size: 45KB (expected ~22.5KB)
 ```
 
 **Solutions:**

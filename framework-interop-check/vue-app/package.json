@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "tatami-a11y": "^1.0.6",
+    "tatami-a11y": "^2.0.0",
     "vue": "^3.5.13"
   },
   "devDependencies": {

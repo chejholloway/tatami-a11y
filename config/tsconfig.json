@@ -12,8 +12,15 @@
     "forceConsistentCasingInFileNames": true,
     "declaration": true,
     "declarationMap": true,
-    "outDir": "../dist",
+    "experimentalDecorators": true,
+    "outDir": "../dist"
   },
-  "include": ["../src/**/*", "./storybook/**/*", "../stories/**/*", "vitest.config.mjs"],
+  "include": [
+    "../src/**/*",
+    "./storybook/**/*",
+    "../stories/**/*",
+    "./angular-core.d.ts",
+    "vitest.config.mjs"
+  ],
   "exclude": ["../node_modules", "../dist"]
 }

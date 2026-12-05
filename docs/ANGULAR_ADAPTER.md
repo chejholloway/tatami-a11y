@@ -2,16 +2,20 @@
 
 Angular-specific integration for tatami-a11y components, leveraging modern Angular features (Angular 14+).
 
+For most Angular apps, the safest integration is the framework-agnostic `tatami()` adapter inside `ngAfterViewInit` / `ngOnDestroy`. This guide covers the optional Angular helpers: `TatamiService`, standalone directives, and signal-friendly patterns.
+
+The directive helpers currently cover `Dropdown`, `Modal`, `Tabs`, and `Accordion`. Use `TatamiService` (or `tatami()` directly) for the other components.
+
 ---
 
 ## Installation
 
 ```bash
-npm install tatami-a11y
+npm install tatami-a11y@^2.0.0
 # or
-pnpm add tatami-a11y
+pnpm add tatami-a11y@^2.0.0
 # or
-yarn add tatami-a11y
+yarn add tatami-a11y@^2.0.0
 ```
 
 ---
@@ -317,14 +321,14 @@ Ensure your `tsconfig.json` has:
 
 ---
 
-## Angular 22 Features
+## Modern Angular Features
 
-The adapter leverages modern Angular features:
+The helpers are designed around current Angular patterns:
 
-- **Signals** (Angular 16+) - `viewChild()`, `effect()`, `computed()`
-- **Standalone components** - No NgModule required
-- **Inject function** - `inject()` instead of constructor DI
-- **Lazy loading** - Components loaded on-demand
+- **Standalone directives** — no NgModule required
+- **`inject()`** — modern dependency injection
+- **Signals and `effect()`** — signal-friendly lifecycle patterns (Angular 16+; `viewChild` signal queries require Angular 17+)
+- **Lazy loading** — components loaded on-demand
 
 ---
 
@@ -363,23 +367,27 @@ export class CountrySelector {
 ### Conditional Rendering
 
 ```typescript
+import { Component, signal } from '@angular/core';
+import { TatamiModalDirective } from 'tatami-a11y/adapters/angular';
+
 @Component({
+  imports: [TatamiModalDirective],
   template: `
+    <button #trigger (click)="showModal.set(true)">Open Modal</button>
+
     @if (showModal()) {
-      <div [tatamiModal]="modalOptions">
-        <div #modal>Modal content</div>
+      <div [tatamiModal]="{ trigger: trigger, modal: modal, onClose: onModalClose }">
+        <div #modal role="dialog" aria-modal="true">
+          <h2>Modal Title</h2>
+          <button (click)="onModalClose()">Close</button>
+        </div>
       </div>
     }
   `,
 })
 export class ConditionalModal {
   showModal = signal(false);
-  
-  modalOptions = {
-    trigger: this.triggerEl,
-    modal: this.modalEl,
-    onClose: () => this.showModal.set(false),
-  };
+  onModalClose = () => this.showModal.set(false);
 }
 ```
 

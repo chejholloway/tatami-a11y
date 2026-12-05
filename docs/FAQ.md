@@ -20,7 +20,7 @@ Common questions about tatami-a11y.
 
 ### What is tatami-a11y?
 
-tatami-a11y is a framework-agnostic accessibility library with 16 WAI-ARIA compliant components and 6 shared primitives. It works with vanilla JavaScript, React, Vue, Svelte, or any framework.
+tatami-a11y is a framework-agnostic accessibility library with 16 WAI-ARIA compliant components and 6 shared primitives. It works with vanilla JavaScript, React, Vue, Svelte, Angular, Next.js, Nuxt, Astro, or any framework that can call lifecycle hooks.
 
 ### Why "tatami"?
 
@@ -30,8 +30,8 @@ A tatami is a traditional Japanese floor mat—a standardized, interchangeable m
 
 | Feature | tatami-a11y | Others |
 |---------|-------------|--------|
-| **Framework** | Any (vanilla JS, React, Vue, Svelte) | React only (or React + Vue for Headless UI) |
-| **Bundle Size** | 20.3KB (all components) | 25-45KB |
+| **Framework** | Any (vanilla JS, React, Vue, Svelte, Angular, Next.js, Nuxt, Astro) | React only (or React + Vue for Headless UI) |
+| **Bundle Size** | 22.5KB (all components) | 25-45KB |
 | **Dependencies** | 0 | 3-15 |
 | **Primitives** | Exported separately | Not exported |
 
@@ -44,10 +44,10 @@ A tatami is a traditional Japanese floor mat—a standardized, interchangeable m
 Yes! It has:
 - 762 automated tests (all passing)
 - Zero WCAG 2.2 AA violations (automated scans)
-- Used in production Next.js applications
+- Used in a production e-commerce application
 - Comprehensive documentation
 
-**Remaining for v2.0:** Manual screen reader testing (in progress) and expert accessibility review.
+**Post-v2.0 validation:** Manual screen reader testing and expert accessibility review continue iteratively.
 
 ---
 
@@ -56,11 +56,11 @@ Yes! It has:
 ### How do I install tatami-a11y?
 
 ```bash
-npm install tatami-a11y
+npm install tatami-a11y@^2.0.0
 # or
-pnpm add tatami-a11y
+pnpm add tatami-a11y@^2.0.0
 # or
-yarn add tatami-a11y
+yarn add tatami-a11y@^2.0.0
 ```
 
 ### What are the browser requirements?
@@ -166,6 +166,8 @@ Yes! Use Svelte actions:
 import { tatami } from 'tatami-a11y/adapters/tatami.js';
 import { Modal } from 'tatami-a11y';
 
+let modalEl;
+
 function modal(trigger, { modalElement }) {
   const ctrl = tatami(Modal, {
     trigger,
@@ -199,6 +201,57 @@ export function ClientModal() {
 ```
 
 **Why `'use client'`?** tatami-a11y needs DOM access, incompatible with Server Components.
+
+### Can I use this with Nuxt?
+
+Yes. Use the same `tatami()` lifecycle pattern as Vue, and guard SSR paths with `import.meta.client`:
+
+```ts
+let ctrl;
+
+onMounted(() => {
+  if (import.meta.client) {
+    ctrl = tatami(Modal, {
+      trigger: triggerRef.value,
+      modal: modalRef.value,
+    });
+  }
+});
+
+onUnmounted(() => ctrl?.destroy());
+```
+
+### Can I use this with Angular?
+
+Yes. Instantiate components with `tatami()` after the view initializes, then destroy them with the component:
+
+```ts
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { tatami } from 'tatami-a11y/adapters/tatami.js';
+import { Modal } from 'tatami-a11y';
+
+@Component({ /* template with #trigger and #modal refs */ })
+export class MyModal implements AfterViewInit, OnDestroy {
+  @ViewChild('trigger') private trigger?: ElementRef<HTMLElement>;
+  @ViewChild('modal') private modal?: ElementRef<HTMLElement>;
+  private ctrl?: ReturnType<typeof tatami>;
+
+  ngAfterViewInit() {
+    if (this.trigger && this.modal) {
+      this.ctrl = tatami(Modal, {
+        trigger: this.trigger.nativeElement,
+        modal: this.modal.nativeElement,
+      });
+    }
+  }
+
+  ngOnDestroy() {
+    this.ctrl?.destroy();
+  }
+}
+```
+
+See [`docs/ANGULAR_ADAPTER.md`](./ANGULAR_ADAPTER.md) for Angular service and directive helpers.
 
 ### Can I use this with vanilla JavaScript?
 
@@ -237,7 +290,7 @@ Yes! Tree-shaking works automatically:
 import { Modal } from 'tatami-a11y'; // only Modal code is bundled
 ```
 
-Bundle size: ~4.5KB gzipped (single component) vs ~20.3KB (all 16).
+Bundle size: ~4.9KB gzipped (single component) vs ~22.5KB (all 16).
 
 ### How do I know which ARIA attributes are added?
 
@@ -292,7 +345,7 @@ Yes! All components:
 - Support screen readers
 - Respect `prefers-reduced-motion`
 
-**Manual screen reader testing:** In progress for v2.0.
+**Manual screen reader testing:** Continues iteratively after v2.0.
 
 ### How do I test with a screen reader?
 
@@ -320,9 +373,9 @@ We prioritize accessibility bugs.
 
 ### What's the bundle size?
 
-**Full package (all 16 components):** 20.3KB gzipped  
-**Single component (e.g., Modal):** 4.5KB gzipped  
-**Tree-shaking savings:** 78%
+- **Full package (all 16 components):** 22.5KB gzipped
+- **Single component (e.g., Modal):** 4.9KB gzipped
+- **Tree-shaking savings:** 78%
 
 ### Does this impact page load time?
 

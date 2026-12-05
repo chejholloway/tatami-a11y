@@ -32,8 +32,8 @@ Measures tree-shaking effectiveness and gzipped sizes.
 
 **Output:**
 ```
-Full package:         20.3 KB (gzip)
-Single component:      4.5 KB (gzip)
+Full package:         22.5 KB (gzip)
+Single component:      4.9 KB (gzip)
 Tree-shaking savings: 78%
 ```
 
@@ -119,8 +119,8 @@ Run `pnpm run bench:compare` to generate comparison table:
 ```
 | Metric | tatami-a11y | Radix UI | Headless UI |
 |--------|-------------|----------|-------------|
-| Bundle (single) | 4.5KB | 8.7KB | 6.1KB |
-| Bundle (full) | 20.3KB | 45.3KB | 24.7KB |
+| Bundle (single) | 4.9KB | 8.7KB | 6.1KB |
+| Bundle (full) | 22.5KB | 45.3KB | 24.7KB |
 | Modal mount | 1.2ms | 3.4ms | 2.8ms |
 ```
 

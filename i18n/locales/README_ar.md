@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
-[![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
+[![Tests: 762 passing](https://img.shields.io/badge/tests-762%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Toolchain: Rust (oxlint/oxfmt)](<https://img.shields.io/badge/toolchain-Rust%20(oxlint%2Foxfmt)-orange>)](https://oxc.rs)
 
-أولويات وعناصر واجهة مستخدم (UI) بدائية ومكونات لا تعتمد على إطار عمل، تركز على إمكانية الوصول للغة JavaScript النقية.
+أولويات وعناصر واجهة مستخدم (UI) بدائية ومكونات لا تعتمد على إطار عمل، تركز على إمكانية الوصول للغة JavaScript النقية وأطر العمل الرئيسية. بدون تنسيق بالتصميم: أنت تحضر CSS، وtatami-a11y توفر الدلالات والسلوك الديناميكي وإدارة التركيز والإعلانات لقارئات الشاشة.
 
-**16 مكونًا، 6 عناصر بدائية مشتركة، 746 اختبار وحدة، 16 اختبار تكامل Storybook على مستوى المتصفح مع فحوصات إمكانية الوصول، صفر تبعيات وقت التشغيل**، جميعها تنفذ ممارسات تأليف WAI-ARIA مع امتثال مُتحقق لمعايير WCAG 2.2 AA.
+**v2.0.0** — 16 مكونًا، 6 عناصر بدائية مشتركة، 762 اختبار وحدة، 16 اختبار تكامل Storybook على مستوى المتصفح مع فحوصات إمكانية الوصول، صفر تبعيات وقت التشغيل، جميعها تنفذ ممارسات تأليف WAI-ARIA مع فحوصات WCAG 2.2 AA التلقائية.
 
 ## المشكلة
 
