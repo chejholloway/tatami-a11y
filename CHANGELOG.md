@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.2](https://github.com/chejholloway/tatami-a11y/compare/v2.0.1...v2.0.2) (2026-12-28)
+
+### Fixed
+
+- Tabs: the first panel no longer disappears shortly after setup, and clicking the active tab no longer hides its panel
+- Tabs: setup no longer takes focus, which scrolled the page to the tabs on load
+- Accordion: a section reopened during its fade-out stays visible
+- README: removed the claim of built-in language support. The documentation is translated; the library has no language features
+
 ## [2.0.1](https://github.com/chejholloway/tatami-a11y/compare/v2.0.0...v2.0.1) (2026-12-28)
 
 First 2.x release on npm. It includes everything listed under 2.0.0, which was tagged but never published.
