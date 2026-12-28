@@ -18,6 +18,7 @@ export interface MultiselectListboxOptions {
   /**
    * The container element that will assume the `listbox` role.
    * Its direct children are treated as options.
+   * Give it an accessible name with `aria-label` or `aria-labelledby`.
    */
   listbox: HTMLElement;
   /**
