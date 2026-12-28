@@ -2,7 +2,7 @@
  * Accessible Toast Notification Component
  *
  * Toast notifications that follow WAI-ARIA patterns:
- * - Uses polite/assertive live regions for screen reader announcements
+ * - Renders into polite/assertive live regions for screen reader announcements
  * - Auto-dismissal with configurable duration
  * - Pauses on hover/focus, resumes on leave/blur
  * - Focus stack for keyboard navigation (Alt+T to jump to toasts)
@@ -11,7 +11,7 @@
  * - HMR-safe singleton pattern
  */
 
-import { announce } from "../shared/announcer.js";
+import { tryFocus } from "../shared/focusStack.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 import { registerCleanup } from "../shared/globalRegistry.js";
 
@@ -52,6 +52,7 @@ export interface ToastOptions {
   duration?: number;
   /**
    * Optional custom ID for the toast. If not provided, one is auto-generated.
+   * Reusing the ID of an active toast replaces that toast.
    */
   id?: string;
 }
@@ -74,6 +75,10 @@ interface ActiveToast {
   remainingMs: number;
   /** Timestamp when the current timer started, or null. */
   startTimestamp: number | null;
+  /** Whether the pointer is over the toast. */
+  isHovered: boolean;
+  /** Whether focus is inside the toast. */
+  isFocused: boolean;
 }
 
 const TOAST_VARIANT_TO_ROLE: Record<ToastVariant, "status" | "alert"> = {
@@ -127,6 +132,20 @@ export class Toast {
     return !!el.closest(".toast");
   }
 
+  /**
+   * Match Alt+T across platforms and layouts.
+   *
+   * macOS types a dagger for Option+T, and non-Latin layouts report their own
+   * letter, so `key` alone misses both. The physical-key fallback is limited to
+   * non-Latin letters so Dvorak's Alt+Y (on the physical T key) isn't hijacked.
+   * Ctrl is excluded because Windows reports AltGr as Ctrl+Alt.
+   */
+  private static isFocusToastShortcut(e: KeyboardEvent): boolean {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return false;
+    const key = e.key.toLowerCase();
+    return key === "t" || key === "\u2020" || (e.code === "KeyT" && !/^[a-z]$/.test(key));
+  }
+
   private static createStackWrapper(): HTMLElement {
     const wrapper = document.createElement("div");
     wrapper.className = "toast-stack";
@@ -138,7 +157,6 @@ export class Toast {
   private static createLiveRegion(liveType: "polite" | "assertive"): HTMLElement {
     const region = document.createElement("div");
     region.className = `toast-region toast-region--${liveType}`;
-    region.setAttribute("role", liveType === "assertive" ? "alert" : "status");
     region.setAttribute("aria-live", liveType);
     region.setAttribute("aria-atomic", "false");
     region.setAttribute("aria-label", "Notifications");
@@ -205,7 +223,21 @@ export class Toast {
       !this.activeToasts.has(toastRecord.id)
     )
       return;
+    // Either one alone keeps it paused: a passing mouse must not restart the
+    // countdown on a toast the keyboard user is still inside.
+    if (toastRecord.isHovered || toastRecord.isFocused) return;
     this.scheduleToastDismissal(toastRecord);
+  }
+
+  /**
+   * Hand focus back to the page: the last place the user was, then older Alt+T
+   * origins, then release it.
+   */
+  private static restoreFocusToPage(): void {
+    const candidates = [this.initialFocusReference, ...this.focusStack.reverse()];
+    this.focusStack = [];
+    if (candidates.some(tryFocus)) return;
+    (document.activeElement as HTMLElement | null)?.blur();
   }
 
   private static dismissToast(toastId: string, opts: { immediate?: boolean } = {}): void {
@@ -223,21 +255,7 @@ export class Toast {
       if (nextToast) {
         (nextToast.element.querySelector(".toast__close") as HTMLElement)?.focus();
       } else {
-        let restored = false;
-        while (this.focusStack.length > 0 && !restored) {
-          const candidate = this.focusStack.pop();
-          if (candidate?.isConnected) {
-            candidate.focus();
-            restored = true;
-          }
-        }
-        if (!restored) {
-          if (this.initialFocusReference?.isConnected) {
-            this.initialFocusReference.focus();
-          } else {
-            (document.activeElement as HTMLElement)?.blur();
-          }
-        }
+        this.restoreFocusToPage();
       }
     }
 
@@ -272,6 +290,9 @@ export class Toast {
         }
       | undefined;
 
+    // Already ours. Re-registering would lose track of where the user was.
+    if (previous?.keydown && previous.keydown === this.globalKeydownHandler) return;
+
     if (previous) {
       if (previous.focusin) {
         window.removeEventListener("focusin", previous.focusin);
@@ -283,17 +304,17 @@ export class Toast {
 
     this.initialFocusReference = previous?.initialFocusReference?.isConnected
       ? previous.initialFocusReference
-      : document.body;
+      : (document.activeElement as HTMLElement | null);
 
     this.globalFocusInHandler = (e: FocusEvent) => {
-      if (!this.isInsideToast(e.target)) {
+      if (e.target instanceof Element && !this.isInsideToast(e.target)) {
         this.initialFocusReference = e.target as HTMLElement;
       }
     };
 
     this.globalKeydownHandler = (e: Event) => {
       if (!(e instanceof KeyboardEvent)) return;
-      if (!(e.altKey && e.key.toLowerCase() === "t")) return;
+      if (!this.isFocusToastShortcut(e)) return;
       const toastValues = [...this.activeToasts.values()];
       const latestToast = toastValues[toastValues.length - 1];
       if (!latestToast) return;
@@ -301,7 +322,7 @@ export class Toast {
       e.preventDefault();
 
       const current = document.activeElement;
-      if (current && !this.isInsideToast(current)) {
+      if (current && current !== document.body && !this.isInsideToast(current)) {
         this.focusStack.push(current as HTMLElement);
         if (this.focusStack.length > MAX_FOCUS_STACK_SIZE) {
           this.focusStack.shift();
@@ -313,10 +334,15 @@ export class Toast {
     window.addEventListener("focusin", this.globalFocusInHandler);
     window.addEventListener("keydown", this.globalKeydownHandler);
 
+    const getInitialFocusReference = () => this.initialFocusReference;
     (window as unknown as Record<string, unknown>)[GLOBAL_LISTENERS_KEY] = {
       focusin: this.globalFocusInHandler,
       keydown: this.globalKeydownHandler,
-      initialFocusReference: this.initialFocusReference,
+      // A getter, so the next instance reads the current value on HMR reload
+      // rather than whatever it was when this one registered.
+      get initialFocusReference() {
+        return getInitialFocusReference();
+      },
     };
 
     registerCleanup(GLOBAL_LISTENERS_KEY, () => {
@@ -333,7 +359,7 @@ export class Toast {
    * Display a toast notification.
    *
    * Creates the toast element, sets up auto-dismiss and pause-on-hover behavior,
-   * announces via the live region, and manages the active toast limit.
+   * renders into the live region that announces it, and manages the active toast limit.
    *
    * @param message - The notification text
    * @param options - Configuration for this toast
@@ -354,6 +380,10 @@ export class Toast {
       id = `toast-${++this.toastIdCounter}`,
     } = options;
     const ariaRole = TOAST_VARIANT_TO_ROLE[variant];
+
+    // Without this a reused ID orphans the old element: undismissable, and its
+    // timer would dismiss the new toast.
+    this.dismissToast(id, { immediate: true });
 
     if (this.activeToasts.size >= MAX_SIMULTANEOUS_TOASTS) {
       const toastKeys = [...this.activeToasts.keys()];
@@ -383,9 +413,10 @@ export class Toast {
       if (e instanceof KeyboardEvent && e.key === "Escape") this.dismissToast(id);
     });
 
-    this.stackWrapper?.appendChild(toastElement);
-
-    announce(message, { urgent: ariaRole === "alert" });
+    // The region does the announcing. Calling announce() as well would read
+    // every toast twice, and drop messages shown back to back.
+    const region = ariaRole === "alert" ? this.assertiveLiveRegion : this.politeLiveRegion;
+    region?.appendChild(toastElement);
 
     const toastRecord: ActiveToast = {
       id,
@@ -395,15 +426,25 @@ export class Toast {
       totalDurationMs: duration,
       remainingMs: duration,
       startTimestamp: null,
+      isHovered: false,
+      isFocused: false,
     };
 
     this.activeToasts.set(id, toastRecord);
     this.scheduleToastDismissal(toastRecord);
 
-    toastElement.addEventListener("mouseenter", () => this.pauseToastTimer(toastRecord));
-    toastElement.addEventListener("mouseleave", () => this.resumeToastTimer(toastRecord));
-    toastElement.addEventListener("focusin", () => this.pauseToastTimer(toastRecord));
-    toastElement.addEventListener("focusout", () => this.resumeToastTimer(toastRecord));
+    const holdWhile = (flag: "isHovered" | "isFocused", start: string, end: string) => {
+      toastElement.addEventListener(start, () => {
+        toastRecord[flag] = true;
+        this.pauseToastTimer(toastRecord);
+      });
+      toastElement.addEventListener(end, () => {
+        toastRecord[flag] = false;
+        this.resumeToastTimer(toastRecord);
+      });
+    };
+    holdWhile("isHovered", "mouseenter", "mouseleave");
+    holdWhile("isFocused", "focusin", "focusout");
 
     return id;
   }
@@ -476,10 +517,14 @@ export class Toast {
   /**
    * Configure global toast settings.
    *
+   * Also creates the (empty) live regions. Call it once at startup, even with no
+   * options: screen readers tend to miss content that arrives at the same moment
+   * as its region, which can swallow the first polite toast.
+   *
    * @param options - Configuration options
    * @param options.position - Screen position for the toast stack
    */
-  public static configure(options: { position?: ToastPosition }): void {
+  public static configure(options: { position?: ToastPosition } = {}): void {
     this.configureToastPlacement(options);
   }
 

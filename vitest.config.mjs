@@ -20,6 +20,9 @@ export default defineConfig({
       },
       {
         extends: true,
+        // CommonJS packages that Vite otherwise serves unbundled, which breaks their
+        // named imports in the browser before any story loads.
+        optimizeDeps: { include: ['@testing-library/dom'] },
         plugins: [
           storybookTest({
             configDir: './.storybook',
