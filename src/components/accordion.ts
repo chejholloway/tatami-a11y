@@ -232,8 +232,9 @@ export class Accordion {
       panel.style.maxHeight = "0";
 
       setTimeout(() => {
-        if (panel.hidden) return;
-        panel.hidden = true;
+        // The user may have reopened this panel during the fade
+        const header = this.headers[this.panels.indexOf(panel)];
+        if (header?.getAttribute("aria-expanded") !== "true") panel.hidden = true;
       }, 200);
     } else {
       panel.hidden = true;

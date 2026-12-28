@@ -97,13 +97,11 @@ export class Tabs {
       if (!panel) return;
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", this.tabs[index].id);
-      if (index !== 0) {
-        panel.hidden = true;
-      }
+      panel.hidden = panel !== this.panels[0];
     });
 
-    // Activate first tab
-    this.activateTab(0, false);
+    // The first tab starts active. Setup must not move the user's focus.
+    if (this.tabs.length > 0) this.onTabChange?.(0);
   }
 
   /**
@@ -120,10 +118,11 @@ export class Tabs {
     // Deactivate current tab
     const currentTab = this.tabs[this.currentIndex];
     const currentPanel = this.panels[this.currentIndex];
+    this.currentIndex = index;
 
     currentTab.setAttribute("aria-selected", "false");
     currentTab.setAttribute("tabindex", "-1");
-    if (currentPanel) this.hidePanel(currentPanel);
+    if (currentPanel && currentPanel !== this.panels[index]) this.hidePanel(currentPanel);
 
     // Activate new tab
     const newTab = this.tabs[index];
@@ -132,9 +131,7 @@ export class Tabs {
     newTab.setAttribute("aria-selected", "true");
     newTab.setAttribute("tabindex", "0");
     newTab.focus();
-    if (newPanel) this.showPanel(newPanel);
-
-    this.currentIndex = index;
+    if (newPanel && newPanel !== currentPanel) this.showPanel(newPanel);
 
     // Announce
     if (shouldAnnounce) {
@@ -168,8 +165,8 @@ export class Tabs {
     if (!prefersReducedMotion) {
       panel.style.opacity = "0";
       setTimeout(() => {
-        if (panel.hidden) return;
-        panel.hidden = true;
+        // The user may have come back to this panel during the fade
+        if (panel !== this.panels[this.currentIndex]) panel.hidden = true;
       }, 200);
     } else {
       panel.hidden = true;

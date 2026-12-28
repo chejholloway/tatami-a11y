@@ -1323,12 +1323,12 @@
 
 @media (prefers-color-scheme: dark) {
   [role="tab"][aria-selected="true"] {
-    color: #2ea84a;
-    border-bottom-color: #2ea84a;
+    color: #3fb950;
+    border-bottom-color: #3fb950;
   }
 
   .tab-demo[aria-selected="true"] {
-    color: #2ea84a;
-    border-bottom-color: #2ea84a;
+    color: #3fb950;
+    border-bottom-color: #3fb950;
   }
 }
