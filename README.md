@@ -156,18 +156,20 @@ For Angular-specific convenience helpers (`TatamiService`, standalone directives
 
 ## Why tatami-a11y?
 
-| Feature                  | tatami-a11y    | Radix UI | Headless UI | React Aria |
-| ------------------------ | -------------- | -------- | ----------- | ---------- |
-| **Framework**            | Any ✅         | React    | React/Vue   | React      |
-| **Bundle size**          | ~23.7KB ✅       | ~45KB    | ~25KB       | ~38KB      |
-| **Runtime dependencies** | 0 ✅           | 15       | 3           | 12         |
-| **Primitives exported**  | Yes ✅         | No       | No          | No         |
-| **Components**           | 16             | 29       | 8           | 40+        |
+|                          | tatami-a11y 2.0.2  | Radix UI 1.10.1 | Headless UI 2.2.10    | React Aria Components 1.23.0 |
+| ------------------------ | ------------------ | --------------- | --------------------- | ---------------------------- |
+| **Framework**            | Any                | React           | React, Vue            | React                        |
+| **One dialog**           | 3.4 KB             | 20.3 KB         | 16.3 KB               | 22.8 KB                      |
+| **Everything**           | 15.2 KB            | 95.6 KB         | 72.7 KB               | 283.8 KB                     |
+| **Runtime dependencies** | 0                  | 69              | 21                    | 12                           |
+| **Low-level primitives** | Yes, same package  | Separate packages | Focus trap          | Yes, `react-aria` hooks      |
+
+Measured on 2026-12-28 with esbuild: minified and gzipped, with React left out. Headless UI is its React version. Dependencies include indirect ones and exclude peer dependencies. The other libraries ship more components than tatami-a11y's 16, so "One dialog" is the fairer size comparison.
 
 **Choose tatami-a11y if:**
 
 - You want framework-agnostic components (vanilla JS, React, Vue, Svelte, Angular, Next.js, Nuxt, Astro)
-- You need primitives separately (`announce`, focus trap, focus stack, roving tabindex)
+- You want the primitives without React (`announce`, focus trap, focus stack, roving tabindex)
 - You care about bundle size and zero runtime dependencies
 - You are building without React
 
@@ -175,6 +177,7 @@ For Angular-specific convenience helpers (`TatamiService`, standalone directives
 
 - You are React-only and want the largest production track record
 - You need a bigger component catalog
+- You need built-in localization, which React Aria has and tatami-a11y does not
 - You want a React-first API with extensive ecosystem examples
 
 ## Quick Start
@@ -273,13 +276,13 @@ pnpm dev
 
 ## Performance
 
-| Metric                                  | Size (gzip) |
+| Metric                                  | Min + gzip  |
 | --------------------------------------- | ----------- |
-| **Full package** (all 16 components)    | ~23.7 KB    |
-| **Single component** (e.g., Modal only) | ~5.0 KB     |
-| **Tree-shaking savings**                | ~79%        |
+| **Full package** (all 16 components)    | 15.2 KB     |
+| **Single component** (e.g., Modal only) | 3.4 KB      |
+| **Tree-shaking savings**                | 78%         |
 
-Bundle sizes are measured with rolldown + gzip. Tree-shaking works out of the box — import just what you need.
+Measured with esbuild on 2.0.2, minified and gzipped. Tree-shaking works out of the box — import just what you need.
 
 ## Compliance
 
