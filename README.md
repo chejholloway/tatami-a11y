@@ -133,6 +133,18 @@ export class MenuComponent implements AfterViewInit, OnDestroy {
 }
 ```
 
+### Toast setup
+
+Call `Toast.configure()` once in the browser when your app starts, even if you don't need to change any options:
+
+```ts
+import { Toast } from "tatami-a11y";
+
+Toast.configure({ position: "bottom-right" });
+```
+
+This adds the empty live regions to the page ahead of time. Screen readers tend to miss content that shows up at the same moment as its region, so without this the first toast may not be announced.
+
 For Angular-specific convenience helpers (`TatamiService`, standalone directives, and signal-friendly patterns), see [`docs/ANGULAR_ADAPTER.md`](./docs/ANGULAR_ADAPTER.md).
 
 ### Interop coverage

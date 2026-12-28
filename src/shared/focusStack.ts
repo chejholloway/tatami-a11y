@@ -18,6 +18,23 @@ let focusStack: FocusStackEntry[] = [];
 let initialFocusReference: HTMLElement | null = null;
 
 /**
+ * Focus an element and report whether it actually took focus.
+ *
+ * Detached, disabled and hidden elements ignore `focus()` silently, and so
+ * does `<body>`, so callers can't assume the call worked.
+ *
+ * @param element - The element to focus
+ * @returns True when the element now has focus
+ */
+export const tryFocus = (element: HTMLElement | null | undefined): boolean => {
+  if (!element?.isConnected || element === document.body) return false;
+  element.focus();
+  // Ask the element's own root: document.activeElement only reports the host
+  // for anything inside a shadow root.
+  return (element.getRootNode() as Document | ShadowRoot).activeElement === element;
+};
+
+/**
  * Push an element onto the focus stack.
  *
  * @param element - The element to push
@@ -34,31 +51,18 @@ export const pushFocusStack = (element: HTMLElement): void => {
 /**
  * Pop and restore focus from the stack.
  *
- * Skips stale entries (elements no longer in DOM) and falls through to
- * the initial focus reference or body if needed.
+ * Skips entries that can't take focus (removed, disabled or hidden) and falls
+ * through to the initial focus reference, then to releasing focus entirely.
  */
 export const popFocusStack = (): void => {
-  let restored = false;
-
-  // Try to restore from stack, skipping stale entries
-  while (focusStack.length > 0 && !restored) {
-    const candidate = focusStack.pop();
-    if (candidate?.isConnected) {
-      candidate.focus();
-      restored = true;
-    }
+  while (focusStack.length > 0) {
+    if (tryFocus(focusStack.pop())) return;
   }
 
-  // Fall through to initial reference if stack was empty or all stale
-  if (!restored && initialFocusReference?.isConnected) {
-    initialFocusReference.focus();
-    restored = true;
-  }
+  if (tryFocus(initialFocusReference)) return;
 
-  // Last resort: release focus to body (blur active element)
-  if (!restored) {
-    (document.activeElement as HTMLElement)?.blur();
-  }
+  // Last resort: release focus to the document
+  (document.activeElement as HTMLElement | null)?.blur();
 };
 
 /**
