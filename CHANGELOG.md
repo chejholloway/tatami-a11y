@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.1](https://github.com/chejholloway/tatami-a11y/compare/v2.0.0...v2.0.1) (2026-12-28)
+
+First 2.x release on npm. It includes everything listed under 2.0.0, which was tagged but never published.
+
+### Fixed
+
+- Closing an overlay returns focus to an element that can actually take it, skipping ones that were removed, disabled or hidden
+- Toasts are announced once instead of twice
+- Alt+T works on macOS (Option+T) and non-Latin keyboard layouts, and ignores Ctrl and Cmd combinations
+- Reusing the id of an active toast replaces it
+
+### Changed
+
+- Toasts now render inside `.toast-region--polite` or `.toast-region--assertive`, so selectors like `.toast-stack > .toast` no longer match, and warnings and errors are grouped below info and success
+- Call `Toast.configure()` once at startup so the first toast is announced
+
 ## [2.0.0](https://github.com/chejholloway/tatami-a11y/releases/tag/v2.0.0) (2026-12-02)
 
 ### ✨ Major Release: v2.0 Launch 🚀
