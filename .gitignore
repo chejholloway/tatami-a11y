@@ -92,3 +92,5 @@ examples/**/build/
 examples/**/.next/
 examples/**/.nuxt/
 examples/**/.output/
+DATEPICKER_COMMIT_FINDINGS.md
+UPDATED_SCRIPT.md
