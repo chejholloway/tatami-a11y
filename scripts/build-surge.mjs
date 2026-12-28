@@ -78,14 +78,17 @@ if (target === "storybook") {
     fs.mkdirSync(surgeDir, { recursive: true });
   }
 
-  // Copy dist/index.js to surge/index.js
-  const distIndexPath = path.join(distDir, "index.js");
-  const surgeIndexPath = path.join(surgeDir, "index.js");
-  if (fs.existsSync(distIndexPath)) {
-    fs.copyFileSync(distIndexPath, surgeIndexPath);
-    console.log("✓ Copied dist/index.js to surge/index.js");
+  // Copy the ES module build: browsers cannot import the CommonJS dist/index.js
+  const modules = fs.existsSync(distDir)
+    ? fs.readdirSync(distDir).filter((file) => file.endsWith(".mjs"))
+    : [];
+  if (modules.includes("index.mjs")) {
+    for (const file of modules) {
+      fs.copyFileSync(path.join(distDir, file), path.join(surgeDir, file));
+    }
+    console.log("✓ Copied dist/*.mjs to surge/");
   } else {
-    console.warn("⚠ dist/index.js not found, skipping");
+    console.warn("⚠ dist/index.mjs not found, skipping");
   }
 
   // Copy demo/favicon.svg to surge/favicon.svg
@@ -113,7 +116,10 @@ if (target === "storybook") {
   const surgeHtmlPath = path.join(surgeDir, "index.html");
   if (fs.existsSync(demoHtmlPath)) {
     let htmlContent = fs.readFileSync(demoHtmlPath, "utf-8");
-    htmlContent = htmlContent.replace(/'\.\.\/dist\/index\.js'/g, "'./index.js'");
+    if (!htmlContent.includes("../dist/index.mjs")) {
+      throw new Error("demo/index.html no longer imports ../dist/index.mjs; update build-surge.mjs");
+    }
+    htmlContent = htmlContent.replaceAll("../dist/index.mjs", "./index.mjs");
     fs.writeFileSync(surgeHtmlPath, htmlContent);
     console.log("✓ Copied demo/index.html to surge/index.html (fixed paths)");
   } else {
