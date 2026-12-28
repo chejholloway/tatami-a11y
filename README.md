@@ -164,7 +164,7 @@ For Angular-specific convenience helpers (`TatamiService`, standalone directives
 | **Runtime dependencies** | 0                  | 69              | 21                    | 12                           |
 | **Low-level primitives** | Yes, same package  | Separate packages | Focus trap          | Yes, `react-aria` hooks      |
 
-Measured on 2026-12-28 with esbuild: minified and gzipped, with React left out. Headless UI is its React version. Dependencies include indirect ones and exclude peer dependencies. The other libraries ship more components than tatami-a11y's 16, so "One dialog" is the fairer size comparison.
+Measured on 2026-12-28 with esbuild: minified and gzipped, with React left out. Headless UI is its React version. Dependencies include indirect ones and exclude peer dependencies. Each library covers a different set of components, so "One dialog" is the fairer size comparison.
 
 **Choose tatami-a11y if:**
 
@@ -176,7 +176,7 @@ Measured on 2026-12-28 with esbuild: minified and gzipped, with React left out. 
 **Choose Radix UI, Headless UI, or React Aria if:**
 
 - You are React-only and want the largest production track record
-- You need a bigger component catalog
+- You need a bigger component catalog (Radix UI and React Aria)
 - You need built-in localization, which React Aria has and tatami-a11y does not
 - You want a React-first API with extensive ecosystem examples
 
