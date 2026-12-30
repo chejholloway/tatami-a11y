@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="https://raw.githubusercontent.com/chejholloway/tatami-a11y/main/assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -18,7 +18,7 @@
 
 Framework-agnostic, accessibility-first UI primitives and components for vanilla JavaScript and major frameworks. Unstyled by design: you bring the CSS, tatami-a11y brings the semantics, keyboard behavior, focus management, and screen-reader announcements.
 
-**v2.0.3** — 16 components, 6 shared primitives, 799 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies, all implementing WAI-ARIA authoring practices with automated WCAG 2.2 AA checks.
+**v2.0.4** — 16 components, 6 shared primitives, 799 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies, all implementing WAI-ARIA authoring practices with automated WCAG 2.2 AA checks.
 
 ## Read This README in Your Language
 
@@ -53,7 +53,7 @@ Most projects rebuild these from scratch for each component. The tenth reimpleme
 
 tatami-a11y extracts those shared primitives into one tested foundation, then builds fully accessible components on top of them. A bug fixed in a primitive is fixed for every component that uses it.
 
-![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](./assets/shared_a11y_primitives_problem.png)
+![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](https://raw.githubusercontent.com/chejholloway/tatami-a11y/main/assets/shared_a11y_primitives_problem.png)
 
 ## Why "tatami"?
 
