@@ -108,12 +108,14 @@ export class Tabs {
    * Activate a tab by index.
    *
    * Deactivates the current tab, activates the new one, and focuses it.
+   * Does nothing if the tab is already active.
    *
    * @param index - The index of the tab to activate
    * @param shouldAnnounce - When true (default), announces the tab change
    */
   public activateTab(index: number, shouldAnnounce: boolean = true): void {
     if (index < 0 || index >= this.tabs.length) return;
+    if (index === this.currentIndex) return;
 
     // Deactivate current tab
     const currentTab = this.tabs[this.currentIndex];

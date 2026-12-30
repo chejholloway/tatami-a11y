@@ -62,6 +62,25 @@ describe("Tabs with motion enabled", () => {
     expect(visible()).toEqual(["p0"]);
   });
 
+  it("does nothing at all when the active tab is activated again", () => {
+    const onTabChange = vi.fn();
+    const tabs = new Tabs({ tabList: byId("tabs"), onTabChange });
+    vi.advanceTimersByTime(AFTER_FADE);
+    onTabChange.mockClear();
+    byId("search").focus();
+    const before = document.body.innerHTML;
+    const timers = vi.getTimerCount();
+
+    byId("t0").click();
+    tabs.activateTab(0);
+
+    expect(vi.getTimerCount()).toBe(timers);
+    expect(onTabChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(byId("search"));
+    vi.advanceTimersByTime(AFTER_FADE);
+    expect(document.body.innerHTML).toBe(before);
+  });
+
   it("does not take focus during setup", () => {
     byId("search").focus();
     new Tabs({ tabList: byId("tabs") });

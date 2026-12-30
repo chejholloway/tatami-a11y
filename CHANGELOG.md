@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Unreleased
+
+### Fixed
+
+- Tabs: activating the tab that's already active does nothing. It used to announce the tab, focus it and call `onTabChange` again
+
 ## [2.0.2](https://github.com/chejholloway/tatami-a11y/compare/v2.0.1...v2.0.2) (2026-12-28)
 
 ### Fixed
