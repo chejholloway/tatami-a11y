@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## Unreleased
+## [2.0.3](https://github.com/chejholloway/tatami-a11y/compare/v2.0.2...v2.0.3) (2026-12-30)
 
 ### Fixed
 
