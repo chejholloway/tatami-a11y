@@ -15,7 +15,7 @@ export default defineConfig({
           environment: 'jsdom',
           globals: true,
           tsconfig: './config/tsconfig.test.json',
-          include: ['__tests__/**/*.test.ts'],
+          include: ['__tests__/*.test.ts'],
         },
       },
       {
@@ -38,6 +38,22 @@ export default defineConfig({
           },
         },
       },
+      // Real browser, real timers: can someone read the words once a fade is over?
+      ...[false, true].map((reducedMotion) => ({
+        test: {
+          name: reducedMotion ? 'settle-reduced-motion' : 'settle-motion',
+          include: ['__tests__/browser/*.test.ts'],
+          provide: { reducedMotion },
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({
+              contextOptions: { reducedMotion: reducedMotion ? 'reduce' : 'no-preference' },
+            }),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      })),
     ],
   },
 });

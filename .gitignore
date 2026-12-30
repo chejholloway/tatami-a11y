@@ -94,3 +94,7 @@ examples/**/.nuxt/
 examples/**/.output/
 DATEPICKER_COMMIT_FINDINGS.md
 UPDATED_SCRIPT.md
+
+# Screenshots of failed browser tests
+.vitest-attachments/
+__tests__/browser/__screenshots__/

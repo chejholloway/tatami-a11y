@@ -80,6 +80,7 @@
     "storybook": "storybook dev -p 6006 -c .storybook",
     "test-storybook:run-verbose": "vitest run --project=storybook --reporter=verbose",
     "test-storybook:run": "vitest run --project=storybook",
+    "test:settle": "vitest run --project=settle-motion --project=settle-reduced-motion",
     "test:verbose": "node scripts/test-verbose.mjs",
     "test:watch": "vitest",
     "test": "vitest run --project=unit",

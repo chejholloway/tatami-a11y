@@ -17,6 +17,7 @@ pnpm install
 # Run tests
 pnpm test                   # Unit tests
 pnpm test-storybook:run     # Integration tests
+pnpm test:settle            # Can people read the panels once a fade is over?
 
 # Start development
 pnpm dev                    # Watch mode
@@ -164,7 +165,7 @@ None / List any breaking changes
 ### Checklist
 
 Before submitting:
-- [ ] Tests pass (`pnpm test && pnpm test-storybook:run`)
+- [ ] Tests pass (`pnpm test && pnpm test-storybook:run && pnpm test:settle`)
 - [ ] TypeScript compiles (`pnpm run typecheck`)
 - [ ] Linter passes (`pnpm run lint`)
 - [ ] Code is formatted (`pnpm run format`)

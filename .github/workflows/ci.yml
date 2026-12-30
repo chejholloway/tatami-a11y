@@ -52,3 +52,5 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
 
       - run: pnpm run test-storybook:run
+
+      - run: pnpm run test:settle

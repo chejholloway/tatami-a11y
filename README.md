@@ -306,6 +306,7 @@ pnpm run build              # Build to dist/ (ESM + CJS + type declarations)
 pnpm run dev                # Watch mode
 pnpm run test               # Run 799 unit tests (vitest, jsdom)
 pnpm run test-storybook:run # Run 16 browser-level integration tests (vitest + Playwright)
+pnpm run test:settle        # Check panel text stays readable after fades (real Chromium, with and without reduced motion)
 pnpm run storybook          # Interactive component explorer on port 6006
 pnpm run lint               # Rust-based linter (oxlint)
 pnpm run format             # Rust-based formatter (oxfmt)
