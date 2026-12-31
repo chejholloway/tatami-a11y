@@ -23,6 +23,7 @@
 import { activateFocusTrap, deactivateFocusTrap } from "../shared/focusTrap.js";
 import { pushFocusStack, popFocusStack, setInitialFocusReference } from "../shared/focusStack.js";
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -514,6 +515,7 @@ export class CommandPalette {
 
   private showOverlay(): void {
     const reduced = checkReducedMotion();
+    cancelHide(this.overlay);
     this.overlay.style.display = "block";
     if (this.backdrop) this.backdrop.style.display = "block";
 
@@ -531,12 +533,10 @@ export class CommandPalette {
 
     if (!reduced) {
       this.overlay.style.opacity = "0";
-      setTimeout(() => {
-        if (!this.isOpen) {
-          this.overlay.style.display = "none";
-          if (this.backdrop) this.backdrop.style.display = "none";
-        }
-      }, 150);
+      hideAfterFade(this.overlay, 150, () => {
+        this.overlay.style.display = "none";
+        if (this.backdrop) this.backdrop.style.display = "none";
+      });
     } else {
       this.overlay.style.display = "none";
       if (this.backdrop) this.backdrop.style.display = "none";
@@ -603,5 +603,6 @@ export class CommandPalette {
     }
 
     if (this.isOpen) this.close();
+    finishHide(this.overlay);
   }
 }

@@ -25,6 +25,7 @@
 import { activateFocusTrap, deactivateFocusTrap } from "../shared/focusTrap.js";
 import { pushFocusStack, popFocusStack, setInitialFocusReference } from "../shared/focusStack.js";
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 import { createRovingTabindex } from "../shared/rovingTabindex.js";
 import type { RovingTabindexController } from "../shared/rovingTabindex.js";
@@ -613,6 +614,7 @@ export class DatePicker {
   private showDialog(): void {
     this.dialog.setAttribute("aria-hidden", "false");
     const reduced = checkReducedMotion();
+    cancelHide(this.dialog);
     this.dialog.style.display = "block";
 
     if (!reduced) {
@@ -630,9 +632,9 @@ export class DatePicker {
 
     if (!reduced) {
       this.dialog.style.opacity = "0";
-      setTimeout(() => {
-        if (!this.isOpen) this.dialog.style.display = "none";
-      }, 150);
+      hideAfterFade(this.dialog, 150, () => {
+        this.dialog.style.display = "none";
+      });
     } else {
       this.dialog.style.display = "none";
     }
@@ -820,6 +822,7 @@ export class DatePicker {
     this.input.removeEventListener("change", this.inputChangeHandler);
 
     if (this.isOpen) this.close();
+    finishHide(this.dialog);
     this.roving.destroy();
   }
 }

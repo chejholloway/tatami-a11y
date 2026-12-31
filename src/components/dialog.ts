@@ -11,6 +11,7 @@
 
 import { pushFocusStack, popFocusStack, setInitialFocusReference } from "../shared/focusStack.js";
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -159,6 +160,7 @@ export class Dialog {
 
   private showDialog(): void {
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.dialog);
     this.dialog.style.display = "block";
 
     if (!prefersReducedMotion) {
@@ -180,11 +182,9 @@ export class Dialog {
       this.dialog.style.opacity = "0";
       this.dialog.style.transform = "translateY(-10px)";
 
-      setTimeout(() => {
-        if (!this.isOpen) {
-          this.dialog.style.display = "none";
-        }
-      }, 200);
+      hideAfterFade(this.dialog, 200, () => {
+        this.dialog.style.display = "none";
+      });
     } else {
       this.dialog.style.display = "none";
     }
@@ -207,5 +207,6 @@ export class Dialog {
     if (this.isOpen) {
       this.close();
     }
+    finishHide(this.dialog);
   }
 }

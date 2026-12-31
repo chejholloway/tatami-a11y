@@ -13,6 +13,7 @@
 import { activateFocusTrap, deactivateFocusTrap } from "../shared/focusTrap.js";
 import { pushFocusStack, popFocusStack, setInitialFocusReference } from "../shared/focusStack.js";
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -184,6 +185,7 @@ export class Modal {
 
   private showModal(): void {
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.modal);
     this.modal.style.display = "block";
 
     if (this.backdrop) {
@@ -217,13 +219,12 @@ export class Modal {
         this.backdrop.style.opacity = "0";
       }
 
-      setTimeout(() => {
-        if (this.isOpen) return;
+      hideAfterFade(this.modal, 200, () => {
         this.modal.style.display = "none";
         if (this.backdrop) {
           this.backdrop.style.display = "none";
         }
-      }, 200);
+      });
     } else {
       this.modal.style.display = "none";
       if (this.backdrop) {
@@ -256,5 +257,6 @@ export class Modal {
     if (this.isOpen) {
       this.close();
     }
+    finishHide(this.modal);
   }
 }

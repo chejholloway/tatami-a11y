@@ -10,6 +10,7 @@
  */
 
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -298,6 +299,7 @@ export class Combobox {
 
   private showListbox(): void {
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.listbox);
     this.listbox.style.display = "block";
 
     if (!prefersReducedMotion) {
@@ -315,11 +317,9 @@ export class Combobox {
 
     if (!prefersReducedMotion) {
       this.listbox.style.opacity = "0";
-      setTimeout(() => {
-        if (!this.isOpen) {
-          this.listbox.style.display = "none";
-        }
-      }, 200);
+      hideAfterFade(this.listbox, 200, () => {
+        this.listbox.style.display = "none";
+      });
     } else {
       this.listbox.style.display = "none";
     }
@@ -340,5 +340,6 @@ export class Combobox {
     if (this.isOpen) {
       this.close();
     }
+    finishHide(this.listbox);
   }
 }

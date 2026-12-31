@@ -8,6 +8,7 @@
  * - Respects reduced motion preference
  */
 
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -119,6 +120,7 @@ export class Disclosure {
 
   private showContent(): void {
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.content);
     this.content.style.display = "block";
 
     if (!prefersReducedMotion) {
@@ -140,11 +142,9 @@ export class Disclosure {
       this.content.style.opacity = "0";
       this.content.style.maxHeight = "0";
 
-      setTimeout(() => {
-        if (!this.isExpanded) {
-          this.content.style.display = "none";
-        }
-      }, 200);
+      hideAfterFade(this.content, 200, () => {
+        this.content.style.display = "none";
+      });
     } else {
       this.content.style.display = "none";
     }
@@ -159,5 +159,6 @@ export class Disclosure {
     if (this.isExpanded) {
       this.collapse();
     }
+    finishHide(this.content);
   }
 }

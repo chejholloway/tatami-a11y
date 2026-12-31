@@ -8,6 +8,7 @@
  * - Respects reduced motion preference
  */
 
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -111,6 +112,7 @@ export class Tooltip {
     this.isVisible = true;
 
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.tooltip);
     this.tooltip.style.display = "block";
 
     if (!prefersReducedMotion) {
@@ -138,11 +140,9 @@ export class Tooltip {
 
     if (!prefersReducedMotion) {
       this.tooltip.style.opacity = "0";
-      setTimeout(() => {
-        if (!this.isVisible) {
-          this.tooltip.style.display = "none";
-        }
-      }, 200);
+      hideAfterFade(this.tooltip, 200, () => {
+        this.tooltip.style.display = "none";
+      });
     } else {
       this.tooltip.style.display = "none";
     }
@@ -176,5 +176,6 @@ export class Tooltip {
     if (this.isVisible) {
       this.hideImmediately();
     }
+    finishHide(this.tooltip);
   }
 }

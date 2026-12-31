@@ -10,6 +10,7 @@
  */
 
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -209,6 +210,7 @@ export class Accordion {
   private showPanel(panel: HTMLElement): void {
     if (!panel) return;
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(panel);
     panel.hidden = false;
 
     if (!prefersReducedMotion) {
@@ -231,11 +233,9 @@ export class Accordion {
       panel.style.opacity = "0";
       panel.style.maxHeight = "0";
 
-      setTimeout(() => {
-        // The user may have reopened this panel during the fade
-        const header = this.headers[this.panels.indexOf(panel)];
-        if (header?.getAttribute("aria-expanded") !== "true") panel.hidden = true;
-      }, 200);
+      hideAfterFade(panel, 200, () => {
+        panel.hidden = true;
+      });
     } else {
       panel.hidden = true;
     }
@@ -285,5 +285,8 @@ export class Accordion {
     });
     this.clickHandlers = [];
     this.keydownHandlers = [];
+    this.panels.forEach((panel) => {
+      if (panel) finishHide(panel);
+    });
   }
 }

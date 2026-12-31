@@ -13,6 +13,7 @@
 import { activateFocusTrap, deactivateFocusTrap } from "../shared/focusTrap.js";
 import { pushFocusStack, popFocusStack, setInitialFocusReference } from "../shared/focusStack.js";
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 import { createRovingTabindex, type RovingTabindexController } from "../shared/rovingTabindex.js";
 
@@ -154,6 +155,7 @@ export class MenuButton {
 
   private showMenu(): void {
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(this.menu);
     this.menu.style.display = "block";
 
     if (!prefersReducedMotion) {
@@ -171,11 +173,9 @@ export class MenuButton {
 
     if (!prefersReducedMotion) {
       this.menu.style.opacity = "0";
-      setTimeout(() => {
-        if (!this.isOpen) {
-          this.menu.style.display = "none";
-        }
-      }, 200);
+      hideAfterFade(this.menu, 200, () => {
+        this.menu.style.display = "none";
+      });
     } else {
       this.menu.style.display = "none";
     }
@@ -248,5 +248,6 @@ export class MenuButton {
     if (this.isOpen) {
       this.close();
     }
+    finishHide(this.menu);
   }
 }

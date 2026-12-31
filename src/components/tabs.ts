@@ -10,6 +10,7 @@
  */
 
 import { announce } from "../shared/announcer.js";
+import { cancelHide, finishHide, hideAfterFade } from "../shared/fadeTimer.js";
 import { checkReducedMotion } from "../shared/reducedMotion.js";
 
 /**
@@ -148,6 +149,7 @@ export class Tabs {
   private showPanel(panel: HTMLElement): void {
     if (!panel) return;
     const prefersReducedMotion = checkReducedMotion();
+    cancelHide(panel);
     panel.hidden = false;
 
     if (!prefersReducedMotion) {
@@ -166,10 +168,9 @@ export class Tabs {
 
     if (!prefersReducedMotion) {
       panel.style.opacity = "0";
-      setTimeout(() => {
-        // The user may have come back to this panel during the fade
-        if (panel !== this.panels[this.currentIndex]) panel.hidden = true;
-      }, 200);
+      hideAfterFade(panel, 200, () => {
+        panel.hidden = true;
+      });
     } else {
       panel.hidden = true;
     }
@@ -219,5 +220,8 @@ export class Tabs {
     });
     this.tabClickHandlers = [];
     this.tabKeydownHandlers = [];
+    this.panels.forEach((panel) => {
+      if (panel) finishHide(panel);
+    });
   }
 }
