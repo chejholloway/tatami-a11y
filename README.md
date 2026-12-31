@@ -13,12 +13,12 @@
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Bundle Size](https://img.shields.io/bundlephobia/minzip/tatami-a11y)](https://bundlephobia.com/package/tatami-a11y)
-[![Tests: 799 passing](https://img.shields.io/badge/tests-799%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](<https://img.shields.io/badge/toolchain-Rust%20(oxlint%2Foxfmt)-orange>)](https://oxc.rs)
 
 Framework-agnostic, accessibility-first UI primitives and components for vanilla JavaScript and major frameworks. Unstyled by design: you bring the CSS, tatami-a11y brings the semantics, keyboard behavior, focus management, and screen-reader announcements.
 
-**v2.0.4** — 16 components, 6 shared primitives, 799 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies, all implementing WAI-ARIA authoring practices with automated WCAG 2.2 AA checks.
+**v2.0.5** — 16 components, 6 shared primitives, 832 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies, all implementing WAI-ARIA authoring practices with automated WCAG 2.2 AA checks.
 
 ## Read This README in Your Language
 
@@ -286,7 +286,7 @@ Measured with esbuild on 2.0.2, minified and gzipped. Tree-shaking works out of 
 
 ## Compliance
 
-- **799 unit tests** across 27 test files (jsdom via Vitest), all passing
+- **832 unit tests** across 28 test files (jsdom via Vitest), all passing
 - **16 Storybook integration tests**, each component rendered in a real Playwright browser
 - **Built-in a11y checks:** every Storybook story is audited with axe-core via `@storybook/addon-a11y`
 - **WCAG 2.2 AA:** zero violations and zero incompletes detected by automated axe-core scanning across Storybook stories
@@ -304,7 +304,7 @@ Automated scanning covers a meaningful subset of WCAG criteria, not the full spe
 pnpm install
 pnpm run build              # Build to dist/ (ESM + CJS + type declarations)
 pnpm run dev                # Watch mode
-pnpm run test               # Run 799 unit tests (vitest, jsdom)
+pnpm run test               # Run 832 unit tests (vitest, jsdom)
 pnpm run test-storybook:run # Run 16 browser-level integration tests (vitest + Playwright)
 pnpm run test:settle        # Check panel text stays readable after fades (real Chromium, with and without reduced motion)
 pnpm run storybook          # Interactive component explorer on port 6006
@@ -326,7 +326,7 @@ pnpm run doc                # Build API documentation
 | **Playwright**   | Browser automation             | Production-grade             |
 | **Rolldown**     | Optional bundler               | Native Rust performance      |
 
-Total: **815 automated tests** (799 unit + 16 Storybook).
+Total: **848 automated tests** (832 unit + 16 Storybook).
 
 ## Deployment
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.5](https://github.com/chejholloway/tatami-a11y/compare/v2.0.4...v2.0.5) (2026-12-31)
+
+### Fixed
+
+- Every component that fades: closing, reopening and closing again quickly no longer cuts the second fade-out short. This affected tabs, accordion, combobox, command palette, date picker, dialog, disclosure, dropdown, menu button, modal and tooltip
+- `destroy()` during a fade-out hides the element right away. The leftover timer could hide a new component on the same element while it was open
+
+Thanks to Adrian Pietrzak, who [spotted the leftover timers](https://dev.to/pietrzakadrian/comment/4394d).
+
 ## [2.0.4](https://github.com/chejholloway/tatami-a11y/compare/v2.0.3...v2.0.4) (2026-12-30)
 
 ### Changed
