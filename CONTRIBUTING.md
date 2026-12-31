@@ -216,6 +216,7 @@ export class NewComponent {
 - Dedicated `describe('destroy', ...)` test block
 - Keyboard navigation tests
 - ARIA attribute tests
+- Fake timers (`vi.useFakeTimers()`) for anything that waits. The linter rejects a replaced `setTimeout` or `setInterval`
 
 **Example test structure:**
 ```ts

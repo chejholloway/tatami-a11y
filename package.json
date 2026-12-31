@@ -70,7 +70,7 @@
     "format": "oxfmt \"src/**/*.ts\" \"demo/**/*.html\" \"demo/**/*.css\" \"scripts/**/*.{js,mjs}\" \"*.md\"",
     "lint-staged": "lint-staged",
     "lint:type-aware": "oxlint --type-aware -c config/oxlintrc.json src/",
-    "lint": "oxlint --fix -c config/oxlintrc.json src/",
+    "lint": "oxlint --fix -c config/oxlintrc.json src/ __tests__/",
     "prepublishOnly": "pnpm run test && pnpm run build",
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
@@ -199,6 +199,9 @@
     "src/**/*.ts": [
       "oxlint --fix -c config/oxlintrc.json",
       "oxfmt"
+    ],
+    "__tests__/**/*.ts": [
+      "oxlint --fix -c config/oxlintrc.json"
     ],
     "*.{json,md}": [
       "oxfmt"

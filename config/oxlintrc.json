@@ -4,6 +4,9 @@
     "typescript",
     "jsx-a11y"
   ],
+  "jsPlugins": [
+    "./oxlint-plugin-tatami.mjs"
+  ],
   "categories": {
     "correctness": "off"
   },
@@ -133,6 +136,35 @@
         "prefer-const": "error",
         "prefer-rest-params": "error",
         "prefer-spread": "error"
+      }
+    },
+    {
+      "files": [
+        "**/__tests__/**/*.ts"
+      ],
+      "rules": {
+        "tatami/no-timer-mock": "error"
+      }
+    },
+    // These files replaced a timer before the rule. Take a file off when its mock goes. Don't add new ones.
+    {
+      "files": [
+        "**/__tests__/accordion.test.ts",
+        "**/__tests__/carousel.test.ts",
+        "**/__tests__/combobox.test.ts",
+        "**/__tests__/commandPalette.test.ts",
+        "**/__tests__/datePicker.test.ts",
+        "**/__tests__/dialog.test.ts",
+        "**/__tests__/disclosure.test.ts",
+        "**/__tests__/dropdown.test.ts",
+        "**/__tests__/menuButton.test.ts",
+        "**/__tests__/modal.test.ts",
+        "**/__tests__/tabs.test.ts",
+        "**/__tests__/tatami.test.ts",
+        "**/__tests__/tooltip.test.ts"
+      ],
+      "rules": {
+        "tatami/no-timer-mock": "off"
       }
     }
   ],
