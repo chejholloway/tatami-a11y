@@ -13,8 +13,6 @@ pnpm run bench
 # Run specific benchmark
 pnpm run bench:bundle      # Bundle size analysis
 pnpm run bench:mount       # Component mount time
-pnpm run bench:focus       # Focus trap performance
-pnpm run bench:announce    # Announcer latency
 ```
 
 ---
@@ -23,7 +21,7 @@ pnpm run bench:announce    # Announcer latency
 
 ### 1. Bundle Size (`bundle-size.mjs`)
 
-Measures tree-shaking effectiveness and gzipped sizes.
+Gzips the built `dist/index.mjs` without minifying it, so it reads higher than the minified sizes in the main README. The single component number is an estimate, not a measurement.
 
 **Metrics:**
 - Full package size (all 16 components)
@@ -32,9 +30,9 @@ Measures tree-shaking effectiveness and gzipped sizes.
 
 **Output:**
 ```
-Full package:         22.5 KB (gzip)
-Single component:      4.9 KB (gzip)
-Tree-shaking savings: 78%
+Full package (all 16 components): 24.0 KB (gzip)
+Single component (Modal only):    5.0 KB (gzip)
+Tree-shaking savings:             79%
 ```
 
 ---
@@ -50,46 +48,12 @@ Measures initialization performance.
 
 **Output:**
 ```
-Modal (cold):   1.2ms
-Modal (warm):   0.4ms
-Dropdown (cold): 0.8ms
-Dropdown (warm): 0.3ms
-```
-
----
-
-### 3. Focus Trap Performance (`focus-trap.mjs`)
-
-Measures focus trap activation/deactivation under load.
-
-**Metrics:**
-- 100 elements: activation time
-- 1,000 elements: activation time
-- 10,000 elements: activation time
-
-**Output:**
-```
-100 elements:    0.3ms
-1,000 elements:  1.2ms
-10,000 elements: 8.4ms
-```
-
----
-
-### 4. Announcer Latency (`announcer.mjs`)
-
-Measures time from `announce()` call to DOM update.
-
-**Metrics:**
-- Polite region latency
-- Assertive region latency
-- Deduplication overhead
-
-**Output:**
-```
-Polite region:        <1ms
-Assertive region:     <1ms
-Deduplication:        0.1ms
+Modal (cold):    0.91ms
+Modal (warm):    0.76ms
+Dropdown (cold): 2.37ms
+Dropdown (warm): 2.98ms
+Accordion (cold): 0.23ms
+Accordion (warm): 0.10ms
 ```
 
 ---
@@ -112,17 +76,9 @@ Add to `.github/workflows/ci.yml`:
 
 ---
 
-## Comparison with Competitors
+## Comparison with other libraries
 
-Run `pnpm run bench:compare` to generate comparison table:
-
-```
-| Metric | tatami-a11y | Radix UI | Headless UI |
-|--------|-------------|----------|-------------|
-| Bundle (single) | 4.9KB | 8.7KB | 6.1KB |
-| Bundle (full) | 22.5KB | 45.3KB | 24.7KB |
-| Modal mount | 1.2ms | 3.4ms | 2.8ms |
-```
+See the table in the [main README](../README.md#why-tatami-a11y).
 
 ---
 

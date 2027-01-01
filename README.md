@@ -156,15 +156,15 @@ For Angular-specific convenience helpers (`TatamiService`, standalone directives
 
 ## Why tatami-a11y?
 
-|                          | tatami-a11y 2.0.2  | Radix UI 1.10.1 | Headless UI 2.2.10    | React Aria Components 1.23.0 |
+|                          | tatami-a11y 2.0.5  | Radix UI 1.10.1 | Headless UI 2.2.10    | React Aria Components 1.23.0 |
 | ------------------------ | ------------------ | --------------- | --------------------- | ---------------------------- |
 | **Framework**            | Any                | React           | React, Vue            | React                        |
-| **One dialog**           | 3.4 KB             | 20.3 KB         | 16.3 KB               | 22.8 KB                      |
+| **One dialog**           | 3.5 KB             | 20.3 KB         | 16.3 KB               | 22.8 KB                      |
 | **Everything**           | 15.2 KB            | 95.6 KB         | 72.7 KB               | 283.8 KB                     |
 | **Runtime dependencies** | 0                  | 69              | 21                    | 12                           |
 | **Low-level primitives** | Yes, same package  | Separate packages | Focus trap          | Yes, `react-aria` hooks      |
 
-Measured on 2026-12-28 with esbuild: minified and gzipped, with React left out. Headless UI is its React version. Dependencies include indirect ones and exclude peer dependencies. Each library covers a different set of components, so "One dialog" is the fairer size comparison.
+Measured with esbuild: minified and gzipped, with React left out. tatami-a11y was measured on 2026-12-31, the others on 2026-12-28. Headless UI is its React version. Dependencies include indirect ones and exclude peer dependencies. Each library covers a different set of components, so "One dialog" is the fairer size comparison.
 
 **Choose tatami-a11y if:**
 
@@ -279,10 +279,10 @@ pnpm dev
 | Metric                                  | Min + gzip  |
 | --------------------------------------- | ----------- |
 | **Full package** (all 16 components)    | 15.2 KB     |
-| **Single component** (e.g., Modal only) | 3.4 KB      |
-| **Tree-shaking savings**                | 78%         |
+| **Single component** (e.g., Modal only) | 3.5 KB      |
+| **Tree-shaking savings**                | 77%         |
 
-Measured with esbuild on 2.0.2, minified and gzipped. Tree-shaking works out of the box — import just what you need.
+Measured with esbuild on 2.0.5, minified and gzipped. Tree-shaking works out of the box — import just what you need.
 
 ## Compliance
 
@@ -313,7 +313,7 @@ pnpm run format             # Rust-based formatter (oxfmt)
 pnpm run doc                # Build API documentation
 ```
 
-`pnpm` is the canonical local package-manager workflow because the repo ships `pnpm-lock.yaml`. The release and benchmark CI jobs also support Bun.
+`pnpm` is the canonical local package-manager workflow because the repo ships `pnpm-lock.yaml`. The release and benchmark CI jobs use Bun.
 
 ### Dev Toolchain
 

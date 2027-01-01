@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 Primitives et composants d'interface utilisateur axés sur l'accessibilité, agnostiques à tout framework, pour JavaScript pur.
 
-**16 composants, 6 primitives partagées, 746 tests unitaires, 16 tests d'intégration Storybook au niveau du navigateur avec vérifications d'accessibilité, zéro dépendances d'exécution**, tous implémentant les pratiques de création WAI-ARIA avec une conformité WCAG 2.2 AA vérifiée.
+**16 composants, 6 primitives partagées, 832 tests unitaires, 16 tests d'intégration Storybook au niveau du navigateur avec vérifications d'accessibilité, zéro dépendances d'exécution**, tous implémentant les pratiques de création WAI-ARIA avec une conformité WCAG 2.2 AA vérifiée.
 
 ## Le Problème
 
@@ -34,7 +34,7 @@ La plupart des projets reconstruisent ces éléments de zéro pour chaque compos
 
 tatami-a11y extrait ces primitives partagées en une fondation unique et testée, puis construit des composants entièrement accessibles par-dessus. Chaque composant de la bibliothèque repose sur les mêmes primitives éprouvées au combat, de sorte qu'un bug corrigé dans l'un est corrigé dans tous.
 
-![Diagramme comparant la réimplémentation de l'accessibilité par composant à la construction sur des primitives partagées et testées](./assets/shared_a11y_primitives_problem.png)
+![Diagramme comparant la réimplémentation de l'accessibilité par composant à la construction sur des primitives partagées et testées](../../assets/shared_a11y_primitives_problem.png)
 
 ## Pourquoi "tatami" ?
 
@@ -54,7 +54,7 @@ L'affirmation d'agnosticisme au framework a été validée par des tests Playwri
 | **Vue**    | ✅ Réussi     | ✅ Réussi        | ✅ Réussi        | ✅ Réussi                     |
 | **Svelte** | ✅ Réussi     | ✅ Réussi        | ✅ Réussi        | ✅ Réussi                     |
 
-Les 12 tests ont réussi sans nécessiter de code d'intégration pour Toast. Dropdown fonctionne de manière naïve dans les trois frameworks et passe également avec un wrapper fait à la main, idiomatique au framework (`useRef`+`useEffect` en React, `ref`+`onMounted`/`onUnmounted` en Vue, `use:action` en Svelte). Les résultats complets et les sorties de test brutes se trouvent dans [`framework-interop-check/`](./framework-interop-check/).
+Les 12 tests ont réussi sans nécessiter de code d'intégration pour Toast. Dropdown fonctionne de manière naïve dans les trois frameworks et passe également avec un wrapper fait à la main, idiomatique au framework (`useRef`+`useEffect` en React, `ref`+`onMounted`/`onUnmounted` en Vue, `use:action` en Svelte). Les résultats complets et les sorties de test brutes se trouvent dans [`framework-interop-check/`](../../framework-interop-check/).
 
 **Exécutez-les vous-même :** chacune des applications `framework-interop-check/react-app`, `framework-interop-check/vue-app` et `framework-interop-check/svelte-app` est une application Vite indépendante et installable. `cd` dans l'une d'entre elles, `pnpm install`, `pnpm dev`, et ouvrez l'URL locale affichée pour parcourir directement les tests naïfs et de wrapper au lieu de vous fier au tableau ci-dessus.
 
@@ -205,7 +205,7 @@ popFocusStack(); // le focus retourne à triggerElement, ou au plus proche élé
 
 ## Conformité
 
--   **742 tests unitaires** répartis sur 24 fichiers de test (jsdom via vitest), tous réussis
+-   **832 tests unitaires** répartis sur 28 fichiers de test (jsdom via vitest), tous réussis
 -   **16 tests d'intégration Storybook**, chaque composant rendu dans un vrai navigateur Playwright et vérifié pour son comportement interactif
 -   **Vérifications d'accessibilité intégrées :** chaque histoire Storybook est automatiquement auditée avec axe-core via `@storybook/addon-a11y`, affichée en ligne dans l'interface utilisateur de test et bloquée en CI
 -   **WCAG 2.2 AA :** zéro violations et zéro incomplets détectés par l'analyse automatisée de axe-core sur toutes les histoires Storybook (l'analyse automatisée couvre un sous-ensemble significatif des critères WCAG, pas la spécification complète, les tests manuels avec un lecteur d'écran sont la prochaine couche naturelle par-dessus cela)
@@ -220,7 +220,7 @@ popFocusStack(); // le focus retourne à triggerElement, ou au plus proche élé
 pnpm install
 pnpm run build              # Construire dans dist/ (ESM + CJS + déclarations de type)
 pnpm run dev                # Mode surveillance
-pnpm run test               # Exécuter 742 tests unitaires (vitest, jsdom)
+pnpm run test               # Exécuter 832 tests unitaires (vitest, jsdom)
 pnpm run test-storybook:run # Exécuter 16 tests d'intégration au niveau du navigateur (vitest + Playwright)
 pnpm run storybook          # Explorateur de composants interactif sur le port 6006
 pnpm run lint               # Linter basé sur Rust (oxlint, 50 à 100 fois plus rapide qu'ESLint)
@@ -239,7 +239,7 @@ pnpm run doc                # Construire la documentation API
 | **Playwright**    | Automatisation de navigateur pour les tests d'intégration | De qualité production |
 | **Rolldown** _(optionnel)_ | Bundler prêt pour l'avenir (noyau Vite) | Performance Rust native |
 
-Total : **758 tests automatisés** (742 unitaires + 16 Storybook), le CI s'exécute en <30s sur du matériel standard.
+Total : **848 tests automatisés** (832 unitaires + 16 Storybook).
 
 ---
 

@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 バニラJavaScript向けの、フレームワーク非依存でアクセシビリティを第一に考えたUIプリミティブとコンポーネント。
 
-**16個のコンポーネント、6個の共通プリミティブ、746個の単体テスト、a11yチェック付きの16個のブラウザレベルStorybook統合テスト、ゼロランタイム依存性**。これらすべてがWAI-ARIAオーサリングプラクティスを実装し、WCAG 2.2 AA準拠が検証済みです。
+**16個のコンポーネント、6個の共通プリミティブ、832個の単体テスト、a11yチェック付きの16個のブラウザレベルStorybook統合テスト、ゼロランタイム依存性**。これらすべてがWAI-ARIAオーサリングプラクティスを実装し、WCAG 2.2 AA準拠が検証済みです。
 
 ## 問題点
 
@@ -34,7 +34,7 @@
 
 tatami-a11yは、これらの共通プリミティブを単一のテスト済み基盤に抽出し、その上に完全にアクセシブルなコンポーネントを構築します。ライブラリ内のすべてのコンポーネントは、同じ実証済みのプリミティブに依存しているため、1つで修正されたバグはすべてで修正されます。
 
-![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](./assets/shared_a11y_primitives_problem.png)
+![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](../../assets/shared_a11y_primitives_problem.png)
 
 ## なぜ「tatami」なのか？
 
@@ -54,7 +54,7 @@ Radix UIとReact Ariaは、Reactにおいてはこれをうまく解決してい
 | **Vue**   | ✅ パス        | ✅ パス          | ✅ パス           | ✅ パス                         |
 | **Svelte**| ✅ パス        | ✅ パス           | ✅ パス           | ✅ パス                         |
 
-Toastについては、12のテストすべてが接着コードなしでパスしました。Dropdownは3つのフレームワークすべてで素朴に動作し、手作りのフレームワーク慣用ラッパー（Reactでは`useRef`+`useEffect`、Vueでは`ref`+`onMounted`/`onUnmounted`、Svelteでは`use:action`）でもパスしました。完全な調査結果と生のテスト出力は[`framework-interop-check/`](./framework-interop-check/)にあります。
+Toastについては、12のテストすべてが接着コードなしでパスしました。Dropdownは3つのフレームワークすべてで素朴に動作し、手作りのフレームワーク慣用ラッパー（Reactでは`useRef`+`useEffect`、Vueでは`ref`+`onMounted`/`onUnmounted`、Svelteでは`use:action`）でもパスしました。完全な調査結果と生のテスト出力は[`framework-interop-check/`](../../framework-interop-check/)にあります。
 
 **これらを自分で実行する:** `framework-interop-check/react-app`、`framework-interop-check/vue-app`、`framework-interop-check/svelte-app`のそれぞれは、独立したインストール可能なViteアプリです。それらのいずれかに`cd`し、`pnpm install`、`pnpm dev`を実行し、表示されたローカルURLを開いて、上記の表を鵜呑みにするのではなく、素朴なテストとラッパーパターンのテストを直接クリックして確認してください。
 
@@ -205,7 +205,7 @@ popFocusStack(); // フォーカスはトリガー要素、または最も近い
 
 ## コンプライアンス
 
--   24のテストファイルにわたる**742の単体テスト**（vitest経由のjsdom）、すべてパス
+-   28のテストファイルにわたる**832の単体テスト**（vitest経由のjsdom）、すべてパス
 -   **16のStorybook統合テスト**、各コンポーネントが実際のPlaywrightブラウザでレンダリングされ、インタラクティブな動作が検証済み
 -   **組み込みのa11yチェック:** すべてのStorybookストーリーは、`@storybook/addon-a11y`を介してaxe-coreで自動的に監査され、テストUIにインラインで表示され、CIでブロックされます
 -   **WCAG 2.2 AA:** すべてのStorybookストーリーで自動化されたaxe-coreスキャンにより、違反ゼロ、不完全ゼロが検出されました（自動スキャンはWCAG基準の有意なサブセットをカバーしており、完全な仕様ではありません。手動のスクリーンリーダーテストがこの上に続く自然な次の層です）
@@ -219,7 +219,7 @@ popFocusStack(); // フォーカスはトリガー要素、または最も近い
 pnpm install
 pnpm run build              # dist/ にビルド (ESM + CJS + 型定義)
 pnpm run dev                # ウォッチモード
-pnpm run test               # 742の単体テストを実行 (vitest, jsdom)
+pnpm run test               # 832の単体テストを実行 (vitest, jsdom)
 pnpm run test-storybook:run # 16のブラウザレベル統合テストを実行 (vitest + Playwright)
 pnpm run storybook          # ポート6006でインタラクティブなコンポーネントエクスプローラー
 pnpm run lint               # Rustベースのリンター (oxlint, ESLintより50～100倍高速)
@@ -238,7 +238,7 @@ pnpm run doc                # APIドキュメントをビルド
 | **Playwright** | 統合テストのためのブラウザ自動化 | 製品レベル |
 | **Rolldown** _(オプション)_ | 将来対応のバンドラー (Viteコア) | ネイティブRustパフォーマンス |
 
-合計：**758の自動テスト**（単体742 + Storybook 16）、CIは標準的なハードウェアで30秒未満で実行されます。
+合計：**848の自動テスト**（単体832 + Storybook 16）。
 
 ---
 

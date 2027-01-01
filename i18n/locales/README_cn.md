@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 与框架无关、无障碍优先的 UI 原语和组件，适用于原生 JavaScript。
 
-**16 个组件、6 个共享原语、746 个单元测试、16 个带无障碍检查的浏览器级 Storybook 集成测试、零运行时依赖**，所有这些都实现了 WAI-ARIA 创作实践并验证了 WCAG 2.2 AA 合规性。
+**16 个组件、6 个共享原语、832 个单元测试、16 个带无障碍检查的浏览器级 Storybook 集成测试、零运行时依赖**，所有这些都实现了 WAI-ARIA 创作实践并验证了 WCAG 2.2 AA 合规性。
 
 ## 问题所在
 
@@ -34,7 +34,7 @@
 
 tatami-a11y 将这些共享原语提取到一个经过测试的单一基础中，然后在它们之上构建完全无障碍的组件。库中的每个组件都依赖于相同的经过实战检验的原语，因此在一个组件中修复的错误也会在所有组件中得到修复。
 
-![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](./assets/shared_a11y_primitives_problem.png)
+![Diagram comparing reimplementing accessibility per component vs. building on shared tested primitives](../../assets/shared_a11y_primitives_problem.png)
 
 ## 为什么叫“tatami”？
 
@@ -54,7 +54,7 @@ Radix UI 和 React Aria 很好地解决了 React 的问题。Headless UI 涵盖�
 | **Vue**  | ✅ 通过      | ✅ 通过      | ✅ 通过         | ✅ 通过             |
 | **Svelte**| ✅ 通过      | ✅ 通过      | ✅ 通过         | ✅ 通过             |
 
-所有 12 项测试都通过，Toast 无需任何粘合代码。Dropdown 在所有三个框架中都能朴素地工作，并且通过了手工编写的符合框架习惯的封装（React 中为 `useRef`+`useEffect`，Vue 中为 `ref`+`onMounted`/`onUnmounted`，Svelte 中为 `use:action`）。完整的发现和原始测试输出位于 [`framework-interop-check/`](./framework-interop-check/) 中。
+所有 12 项测试都通过，Toast 无需任何粘合代码。Dropdown 在所有三个框架中都能朴素地工作，并且通过了手工编写的符合框架习惯的封装（React 中为 `useRef`+`useEffect`，Vue 中为 `ref`+`onMounted`/`onUnmounted`，Svelte 中为 `use:action`）。完整的发现和原始测试输出位于 [`framework-interop-check/`](../../framework-interop-check/) 中。
 
 **自己运行这些测试：** `framework-interop-check/react-app`、`framework-interop-check/vue-app` 和 `framework-interop-check/svelte-app` 中的每一个都是一个独立的、可安装的 Vite 应用程序。`cd` 进入其中任何一个，`pnpm install`，`pnpm dev`，然后打开打印的本地 URL，直接点击测试朴素模式和封装模式，而不是盲信上表。
 
@@ -205,7 +205,7 @@ popFocusStack(); // 焦点返回到触发元素，或最近的有效回退元素
 
 ## 合规性
 
--   **742 个单元测试**，分布在 24 个测试文件中（通过 vitest 的 jsdom），全部通过
+-   **832 个单元测试**，分布在 28 个测试文件中（通过 vitest 的 jsdom），全部通过
 -   **16 个 Storybook 集成测试**，每个组件都在真实的 Playwright 浏览器中渲染并验证了交互行为
 -   **内置无障碍检查：** 每个 Storybook 故事都通过 `@storybook/addon-a11y` 使用 axe-core 自动审计，在测试 UI 中内联显示并在 CI 中阻止
 -   **WCAG 2.2 AA：** 通过所有 Storybook 故事的自动化 axe-core 扫描，检测到零违规和零不完整（自动化扫描涵盖了 WCAG 标准中有意义的子集，而非完整规范，手动屏幕阅读器测试是在此之上的自然下一层）
@@ -219,7 +219,7 @@ popFocusStack(); // 焦点返回到触发元素，或最近的有效回退元素
 pnpm install
 pnpm run build              # 构建到 dist/ (ESM + CJS + 类型声明)
 pnpm run dev                # 监听模式
-pnpm run test               # 运行 742 个单元测试 (vitest, jsdom)
+pnpm run test               # 运行 832 个单元测试 (vitest, jsdom)
 pnpm run test-storybook:run # 运行 16 个浏览器级集成测试 (vitest + Playwright)
 pnpm run storybook          # 端口 6006 上的交互式组件浏览器
 pnpm run lint               # 基于 Rust 的 linter (oxlint, 比 ESLint 快 50-100 倍)
@@ -238,7 +238,7 @@ pnpm run doc                # 构建 API 文档
 | **Playwright**  | 用于集成测试的浏览器自动化         | 生产级        |
 | **Rolldown** _(可选)_ | 面向未来的打包器 (Vite 核心)       | 原生 Rust 性能 |
 
-总计：**758 个自动化测试**（742 个单元测试 + 16 个 Storybook），CI 在标准硬件上运行少于 30 秒。
+总计：**848 个自动化测试**（832 个单元测试 + 16 个 Storybook）。
 
 ---
 

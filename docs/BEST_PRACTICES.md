@@ -254,7 +254,7 @@ import { Modal, announce } from 'tatami-a11y';
 import * as tatami from 'tatami-a11y';
 ```
 
-**Why:** Bundle size: 4.9KB (single component) vs 22.5KB (all 16).
+**Why:** Bundle size: 3.5 KB (Modal only) vs 15.2 KB (all 16), minified and gzipped.
 
 ---
 

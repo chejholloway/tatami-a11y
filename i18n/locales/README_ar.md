@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 762 passing](https://img.shields.io/badge/tests-762%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](<https://img.shields.io/badge/toolchain-Rust%20(oxlint%2Foxfmt)-orange>)](https://oxc.rs)
 
 أولويات وعناصر واجهة مستخدم (UI) بدائية ومكونات لا تعتمد على إطار عمل، تركز على إمكانية الوصول للغة JavaScript النقية وأطر العمل الرئيسية. بدون تنسيق بالتصميم: أنت تحضر CSS، وtatami-a11y توفر الدلالات والسلوك الديناميكي وإدارة التركيز والإعلانات لقارئات الشاشة.
 
-**v2.0.0** — 16 مكونًا، 6 عناصر بدائية مشتركة، 762 اختبار وحدة، 16 اختبار تكامل Storybook على مستوى المتصفح مع فحوصات إمكانية الوصول، صفر تبعيات وقت التشغيل، جميعها تنفذ ممارسات تأليف WAI-ARIA مع فحوصات WCAG 2.2 AA التلقائية.
+**v2.0.5** — 16 مكونًا، 6 عناصر بدائية مشتركة، 832 اختبار وحدة، 16 اختبار تكامل Storybook على مستوى المتصفح مع فحوصات إمكانية الوصول، صفر تبعيات وقت التشغيل، جميعها تنفذ ممارسات تأليف WAI-ARIA مع فحوصات WCAG 2.2 AA التلقائية.
 
 ## المشكلة
 
@@ -34,7 +34,7 @@
 
 يستخلص tatami-a11y هذه البدائيات المشتركة في أساس واحد ومختبر، ثم يبني مكونات يمكن الوصول إليها بالكامل فوقها. يعتمد كل مكون في المكتبة على نفس البدائيات التي أثبتت فعاليتها، لذا فإن الخطأ الذي يتم إصلاحه في أحدهما يتم إصلاحه في جميعها.
 
-![رسم بياني يقارن إعادة تنفيذ إمكانية الوصول لكل مكون مقابل البناء على بدائيات مشتركة ومُختبرة](./assets/shared_a11y_primitives_problem.png)
+![رسم بياني يقارن إعادة تنفيذ إمكانية الوصول لكل مكون مقابل البناء على بدائيات مشتركة ومُختبرة](../../assets/shared_a11y_primitives_problem.png)
 
 ## لماذا "tatami"؟
 
@@ -54,7 +54,7 @@
 | **Vue**   | ✅ نجاح        | ✅ نجاح          | ✅ نجاح           | ✅ نجاح                         |
 | **Svelte**| ✅ نجاح        | ✅ نجاح          | ✅ نجاح           | ✅ نجاح                         |
 
-اجتازت جميع الاختبارات الـ 12 دون الحاجة إلى أي كود ربط (glue code) لـ Toast. يعمل Dropdown بشكل ساذج في جميع أطر العمل الثلاثة ويمرر أيضًا مع غلاف يدوي الصنع يتوافق مع إطار العمل (`useRef`+`useEffect` في React، `ref`+`onMounted`/`onUnmounted` في Vue، `use:action` في Svelte). توجد النتائج الكاملة وإخراج الاختبار الخام في [`framework-interop-check/`](./framework-interop-check/).
+اجتازت جميع الاختبارات الـ 12 دون الحاجة إلى أي كود ربط (glue code) لـ Toast. يعمل Dropdown بشكل ساذج في جميع أطر العمل الثلاثة ويمرر أيضًا مع غلاف يدوي الصنع يتوافق مع إطار العمل (`useRef`+`useEffect` في React، `ref`+`onMounted`/`onUnmounted` في Vue، `use:action` في Svelte). توجد النتائج الكاملة وإخراج الاختبار الخام في [`framework-interop-check/`](../../framework-interop-check/).
 
 **شغلها بنفسك:** كل من `framework-interop-check/react-app` و`framework-interop-check/vue-app` و`framework-interop-check/svelte-app` هو تطبيق Vite مستقل وقابل للتثبيت. `cd` إلى أي منها، ثم `pnpm install`، ثم `pnpm dev`، وافتح عنوان URL المحلي المطبوع للنقر عبر اختبارات النمط الساذج والغلاف مباشرة بدلاً من أخذ الجدول أعلاه على محمل الثقة.
 
@@ -205,7 +205,7 @@ popFocusStack(); // يعود التركيز إلى triggerElement، أو أقر�
 
 ## الامتثال
 
--   **742 اختبار وحدة** عبر 24 ملف اختبار (jsdom عبر vitest)، جميعها ناجحة
+-   **832 اختبار وحدة** عبر 28 ملف اختبار (jsdom عبر vitest)، جميعها ناجحة
 -   **16 اختبار تكامل Storybook**، كل مكون يتم تقديمه في متصفح Playwright حقيقي والتحقق من سلوكه التفاعلي
 -   **فحوصات إمكانية الوصول المضمنة:** يتم تدقيق كل قصة Storybook تلقائيًا باستخدام axe-core عبر `@storybook/addon-a11y`، ويتم عرضها مباشرة في واجهة مستخدم الاختبار وحظرها في CI
 -   **WCAG 2.2 AA:** صفر انتهاكات وصفر حالات غير مكتملة تم اكتشافها بواسطة فحص axe-core الآلي عبر جميع قصص Storybook (يغطي الفحص الآلي مجموعة فرعية مهمة من معايير WCAG، وليس المواصفات الكاملة، واختبار قارئ الشاشة اليدوي هو الطبقة التالية الطبيعية فوق هذا)
@@ -220,7 +220,7 @@ popFocusStack(); // يعود التركيز إلى triggerElement، أو أقر�
 pnpm install
 pnpm run build              # بناء إلى dist/ (ESM + CJS + تعريفات النوع)
 pnpm run dev                # وضع المراقبة
-pnpm run test               # تشغيل 742 اختبار وحدة (vitest, jsdom)
+pnpm run test               # تشغيل 832 اختبار وحدة (vitest, jsdom)
 pnpm run test-storybook:run # تشغيل 16 اختبار تكامل على مستوى المتصفح (vitest + Playwright)
 pnpm run storybook          # مستكشف المكونات التفاعلي على المنفذ 6006
 pnpm run lint               # مدقق Rust-based (oxlint, أسرع 50-100 مرة من ESLint)
@@ -239,7 +239,7 @@ pnpm run doc                # بناء وثائق API
 | **Playwright** | أتمتة المتصفح لاختبارات التكامل | بجودة إنتاجية |
 | **Rolldown** _(اختياري)_ | مجمع جاهز للمستقبل (نواة Vite) | أداء Rust الأصلي |
 
-الإجمالي: **758 اختبارًا آليًا** (742 وحدة + 16 Storybook)، يتم تشغيل CI في أقل من 30 ثانية على الأجهزة القياسية.
+الإجمالي: **848 اختبارًا آليًا** (832 وحدة + 16 Storybook).
 
 ---
 

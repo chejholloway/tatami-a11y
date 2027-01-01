@@ -5,7 +5,7 @@ sidebar_position: 1
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="https://raw.githubusercontent.com/chejholloway/tatami-a11y/main/assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -15,7 +15,7 @@ sidebar_position: 1
 
 Framework-agnostic, accessibility-first UI primitives and components for vanilla JavaScript and major frameworks. Unstyled by design: you bring the CSS, tatami-a11y brings the semantics, keyboard behavior, focus management, and screen-reader announcements.
 
-**v2.0.0** — 16 components, 6 shared primitives, 762 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies.
+**v2.0.5** — 16 components, 6 shared primitives, 832 unit tests, 16 browser-level Storybook integration tests with a11y checks, zero runtime dependencies.
 
 ## Install
 

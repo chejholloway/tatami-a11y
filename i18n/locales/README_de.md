@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 746 passing](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![Tests: 832 passing](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![Toolchain: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 Framework-agnostische, barrierefreiheitsorientierte UI-Primitive und Komponenten für Vanilla JavaScript.
 
-**16 Komponenten, 6 gemeinsame Primitive, 746 Unit-Tests, 16 browser-basierte Storybook-Integrationstests mit Barrierefreiheitsprüfungen, keine Laufzeitabhängigkeiten**, die alle die WAI-ARIA-Autorenpraktiken mit verifizierter WCAG 2.2 AA-Konformität implementieren.
+**16 Komponenten, 6 gemeinsame Primitive, 832 Unit-Tests, 16 browser-basierte Storybook-Integrationstests mit Barrierefreiheitsprüfungen, keine Laufzeitabhängigkeiten**, die alle die WAI-ARIA-Autorenpraktiken mit verifizierter WCAG 2.2 AA-Konformität implementieren.
 
 ## Das Problem
 
@@ -34,7 +34,7 @@ Die meisten Projekte bauen dies für jede Komponente von Grund auf neu. Die zehn
 
 tatami-a11y extrahiert diese gemeinsamen Primitive in eine einzige, getestete Grundlage und baut dann vollständig barrierefreie Komponenten darauf auf. Jede Komponente in der Bibliothek basiert auf denselben bewährten Primitiven, sodass ein in einer Komponente behobener Fehler in allen Komponenten behoben ist.
 
-![Diagramm, das den Vergleich zwischen der Neuimplementierung von Barrierefreiheit pro Komponente und dem Aufbau auf gemeinsam genutzten, getesteten Primitiven darstellt](./assets/shared_a11y_primitives_problem.png)
+![Diagramm, das den Vergleich zwischen der Neuimplementierung von Barrierefreiheit pro Komponente und dem Aufbau auf gemeinsam genutzten, getesteten Primitiven darstellt](../../assets/shared_a11y_primitives_problem.png)
 
 ## Warum "tatami"?
 
@@ -54,7 +54,7 @@ Die Behauptung der Framework-Agnostik wurde mit automatisierten Playwright-Tests
 | **Vue**   | ✅ Bestanden   | ✅ Bestanden    | ✅ Bestanden     | ✅ Bestanden                    |
 | **Svelte**| ✅ Bestanden   | ✅ Bestanden    | ✅ Bestanden     | ✅ Bestanden                    |
 
-Alle 12 Tests wurden mit null Klebstoffcode für Toast bestanden. Dropdown funktioniert naiv in allen drei Frameworks und besteht auch mit einem handgemachten, Framework-idiomatischen Wrapper (`useRef`+`useEffect` in React, `ref`+`onMounted`/`onUnmounted` in Vue, `use:action` in Svelte). Vollständige Ergebnisse und Roh-Testausgabe finden Sie in [`framework-interop-check/`](./framework-interop-check/).
+Alle 12 Tests wurden mit null Klebstoffcode für Toast bestanden. Dropdown funktioniert naiv in allen drei Frameworks und besteht auch mit einem handgemachten, Framework-idiomatischen Wrapper (`useRef`+`useEffect` in React, `ref`+`onMounted`/`onUnmounted` in Vue, `use:action` in Svelte). Vollständige Ergebnisse und Roh-Testausgabe finden Sie in [`framework-interop-check/`](../../framework-interop-check/).
 
 **Führen Sie diese selbst aus:** Jedes der Verzeichnisse `framework-interop-check/react-app`, `framework-interop-check/vue-app` und `framework-interop-check/svelte-app` ist eine unabhängige, installierbare Vite-App. Wechseln Sie in eines davon, führen Sie `pnpm install` und `pnpm dev` aus und öffnen Sie die angezeigte lokale URL, um die naiven und Wrapper-Muster-Tests direkt durchzuklicken, anstatt der obigen Tabelle blind zu vertrauen.
 
@@ -205,7 +205,7 @@ popFocusStack(); // Fokus kehrt zum triggerElement oder dem nächsten gültigen 
 
 ## Konformität
 
--   **742 Unit-Tests** über 24 Testdateien (jsdom via vitest), alle bestanden
+-   **832 Unit-Tests** über 28 Testdateien (jsdom via vitest), alle bestanden
 -   **16 Storybook-Integrationstests**, jede Komponente in einem echten Playwright-Browser gerendert und auf interaktives Verhalten überprüft
 -   **Integrierte a11y-Checks:** Jede Storybook-Story wird automatisch mit axe-core über `@storybook/addon-a11y` geprüft, inline in der Test-UI angezeigt und im CI blockiert
 -   **WCAG 2.2 AA:** keine Verstöße und keine Unvollständigkeiten durch automatisches axe-core-Scanning über alle Storybook-Stories hinweg erkannt (automatisches Scanning deckt eine bedeutungsvolle Teilmenge der WCAG-Kriterien ab, nicht die vollständige Spezifikation; manuelles Screenreader-Testen ist die natürliche nächste Ebene darüber)
@@ -220,7 +220,7 @@ popFocusStack(); // Fokus kehrt zum triggerElement oder dem nächsten gültigen 
 pnpm install
 pnpm run build              # Erstellt nach dist/ (ESM + CJS + Typdeklarationen)
 pnpm run dev                # Watch-Modus
-pnpm run test               # Führt 742 Unit-Tests aus (vitest, jsdom)
+pnpm run test               # Führt 832 Unit-Tests aus (vitest, jsdom)
 pnpm run test-storybook:run # Führt 16 browser-basierte Integrationstests aus (vitest + Playwright)
 pnpm run storybook          # Interaktiver Komponenten-Explorer auf Port 6006
 pnpm run lint               # Rust-basierter Linter (oxlint, 50–100× schneller als ESLint)
@@ -239,7 +239,7 @@ pnpm run doc                # Erstellt API-Dokumentation
 | **Playwright** | Browser-Automatisierung für Integrationstests | Produktionsreif        |
 | **Rolldown** _(optional)_ | Zukunftsfähiger Bundler (Vite-Kern)       | Native Rust-Performance |
 
-Insgesamt: **758 automatisierte Tests** (742 Unit- + 16 Storybook), CI läuft in <30s auf Standardhardware.
+Insgesamt: **848 automatisierte Tests** (832 Unit- + 16 Storybook).
 
 ---
 

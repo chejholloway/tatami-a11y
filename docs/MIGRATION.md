@@ -12,8 +12,8 @@ Migrating to tatami-a11y from other accessibility libraries.
 |---------|----------|-------------|
 | **Framework** | React only | Framework-agnostic |
 | **API Style** | React components | Class-based + `tatami()` adapter |
-| **Bundle** | 45KB (all) | 22.5KB (all) |
-| **Primitives** | Not exported | Exported (use separately) |
+| **Bundle** | 95.6 KB (all) | 15.2 KB (all) |
+| **Primitives** | Separate packages | Same package |
 
 ### Migration Steps
 
@@ -91,7 +91,7 @@ function MyModal() {
 |---------|-------------|-------------|
 | **Framework** | React, Vue | Any framework |
 | **API Style** | Framework components | Class-based |
-| **Bundle** | 25KB | 22.5KB |
+| **Bundle** | 72.7 KB (all) | 15.2 KB (all) |
 | **Vue Support** | Vue 3 only | Any version via `tatami()` |
 
 ### Migration Steps (React)
@@ -158,7 +158,7 @@ function MyDropdown() {
 |---------|------------|-------------|
 | **Framework** | React only | Framework-agnostic |
 | **API Style** | Hooks | Class-based |
-| **Bundle** | 38KB | 22.5KB |
+| **Bundle** | 283.8 KB (all) | 15.2 KB (all) |
 | **Complexity** | High (many hooks) | Lower (one adapter) |
 
 ### Migration Steps
@@ -229,7 +229,7 @@ function MyModal({ isOpen, onClose }) {
 - **Modern:** No jQuery dependency
 - **Accessible:** WAI-ARIA compliant out of the box
 - **Framework-ready:** Works with React/Vue/Svelte
-- **Lightweight:** 22.5KB vs 80KB+ (jQuery UI)
+- **Lightweight:** 15.2 KB vs 80KB+ (jQuery UI)
 
 ### Migration Steps
 
@@ -259,7 +259,7 @@ modal.open();
 **Benefits:**
 - No jQuery dependency (save 30KB+)
 - Better keyboard navigation
-- Screen reader tested
+- Announces changes to screen readers
 - Modern ARIA attributes
 
 ---

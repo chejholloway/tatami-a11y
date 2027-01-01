@@ -31,9 +31,11 @@ A tatami is a traditional Japanese floor mat—a standardized, interchangeable m
 | Feature | tatami-a11y | Others |
 |---------|-------------|--------|
 | **Framework** | Any (vanilla JS, React, Vue, Svelte, Angular, Next.js, Nuxt, Astro) | React only (or React + Vue for Headless UI) |
-| **Bundle Size** | 22.5KB (all components) | 25-45KB |
-| **Dependencies** | 0 | 3-15 |
-| **Primitives** | Exported separately | Not exported |
+| **Bundle Size** | 15.2 KB (all components) | 73 to 284 KB (all components) |
+| **Dependencies** | 0 | 12 to 69 |
+| **Primitives** | Included in the same package | Varies: separate packages, hooks, or a focus trap only |
+
+The [README](../README.md#why-tatami-a11y) says how these were measured.
 
 **Choose tatami-a11y if:** You want framework-agnostic components, need primitives separately, or care about bundle size.
 
@@ -42,9 +44,8 @@ A tatami is a traditional Japanese floor mat—a standardized, interchangeable m
 ### Is tatami-a11y production-ready?
 
 Yes! It has:
-- 762 automated tests (all passing)
+- 832 unit tests and 16 Storybook browser tests (all passing)
 - Zero WCAG 2.2 AA violations (automated scans)
-- Used in a production e-commerce application
 - Comprehensive documentation
 
 **Post-v2.0 validation:** Manual screen reader testing and expert accessibility review continue iteratively.
@@ -290,7 +291,7 @@ Yes! Tree-shaking works automatically:
 import { Modal } from 'tatami-a11y'; // only Modal code is bundled
 ```
 
-Bundle size: ~4.9KB gzipped (single component) vs ~22.5KB (all 16).
+Bundle size: about 3.5 KB gzipped (Modal only) vs 15.2 KB (all 16).
 
 ### How do I know which ARIA attributes are added?
 
@@ -373,15 +374,13 @@ We prioritize accessibility bugs.
 
 ### What's the bundle size?
 
-- **Full package (all 16 components):** 22.5KB gzipped
-- **Single component (e.g., Modal):** 4.9KB gzipped
-- **Tree-shaking savings:** 78%
+- **Full package (all 16 components):** 15.2 KB, minified and gzipped
+- **Single component (e.g., Modal):** 3.5 KB, minified and gzipped
+- **Tree-shaking savings:** 77%
 
 ### Does this impact page load time?
 
-Negligible. Components are lazy-loaded and have zero runtime dependencies.
-
-**Lighthouse scores:** 100/100 (Accessibility, Performance, Best Practices)
+Very little. All 16 components are 15.2 KB gzipped, there are no runtime dependencies, and your bundler leaves out the ones you don't import.
 
 ### Can I code-split components?
 

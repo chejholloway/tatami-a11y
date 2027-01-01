@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/chejholloway/tatami-a11y/ci.yml)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![npm 버전](https://img.shields.io/npm/v/tatami-a11y)](https://www.npmjs.com/package/tatami-a11y)
 [![라이선스: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![테스트: 746개 통과](https://img.shields.io/badge/tests-746%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
+[![테스트: 832개 통과](https://img.shields.io/badge/tests-832%20passing-brightgreen)](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)
 [![도구 체인: Rust (oxlint/oxfmt)](https://img.shields.io/badge/toolchain-Rust%20\(oxlint%2Foxfmt\)-orange)](https://oxc.rs)
 
 프레임워크 비종속적인, 접근성 우선 바닐라 JavaScript용 UI 프리미티브 및 컴포넌트.
 
-16개의 컴포넌트, 6개의 공유 프리미티브, 746개의 단위 테스트, 접근성 검사를 포함한 16개의 브라우저 수준 Storybook 통합 테스트, **런타임 종속성 없음**. 이 모든 것은 WAI-ARIA 작성 방식과 검증된 WCAG 2.2 AA 준수를 구현합니다.
+16개의 컴포넌트, 6개의 공유 프리미티브, 832개의 단위 테스트, 접근성 검사를 포함한 16개의 브라우저 수준 Storybook 통합 테스트, **런타임 종속성 없음**. 이 모든 것은 WAI-ARIA 작성 방식과 검증된 WCAG 2.2 AA 준수를 구현합니다.
 
 ## 문제점
 
@@ -34,7 +34,7 @@
 
 tatami-a11y는 이러한 공유 프리미티브를 단일하고 테스트된 기반으로 추출한 다음, 그 위에 완전히 접근 가능한 컴포넌트를 구축합니다. 라이브러리의 모든 컴포넌트는 동일한 검증된 프리미티브에 의존하므로, 하나에서 수정된 버그는 모든 곳에서 수정됩니다.
 
-![컴포넌트별 접근성 재구현과 공유된 테스트된 프리미티브 위에 구축하는 것을 비교하는 다이어그램](./assets/shared_a11y_primitives_problem.png)
+![컴포넌트별 접근성 재구현과 공유된 테스트된 프리미티브 위에 구축하는 것을 비교하는 다이어그램](../../assets/shared_a11y_primitives_problem.png)
 
 ## "tatami"는 왜?
 
@@ -54,7 +54,7 @@ Radix UI와 React Aria는 React를 위해 이 문제를 잘 해결합니다. Hea
 | **Vue**   | ✅ 통과        | ✅ 통과          | ✅ 통과           | ✅ 통과                         |
 | **Svelte**| ✅ 통과        | ✅ 통과          | ✅ 통과           | ✅ 통과                         |
 
-Toast에는 어떠한 글루 코드도 필요 없이 12개의 모든 테스트가 통과되었습니다. Dropdown은 세 가지 프레임워크 모두에서 기본적으로 작동하며, 직접 만든 프레임워크 관용적인 래퍼(React의 `useRef`+`useEffect`, Vue의 `ref`+`onMounted`/`onUnmounted`, Svelte의 `use:action`)로도 통과합니다. 전체 결과와 원본 테스트 출력은 [`framework-interop-check/`](./framework-interop-check/)에 있습니다.
+Toast에는 어떠한 글루 코드도 필요 없이 12개의 모든 테스트가 통과되었습니다. Dropdown은 세 가지 프레임워크 모두에서 기본적으로 작동하며, 직접 만든 프레임워크 관용적인 래퍼(React의 `useRef`+`useEffect`, Vue의 `ref`+`onMounted`/`onUnmounted`, Svelte의 `use:action`)로도 통과합니다. 전체 결과와 원본 테스트 출력은 [`framework-interop-check/`](../../framework-interop-check/)에 있습니다.
 
 **직접 실행해 보세요:** `framework-interop-check/react-app`, `framework-interop-check/vue-app`, `framework-interop-check/svelte-app` 각각은 독립적이고 설치 가능한 Vite 앱입니다. 이들 중 아무거나 `cd`로 이동하여 `pnpm install`, `pnpm dev`를 실행하고 출력된 로컬 URL을 열어 위 표를 맹목적으로 믿는 대신 기본 및 래퍼 패턴 테스트를 직접 클릭해 보세요.
 
@@ -203,7 +203,7 @@ popFocusStack(); // 초점이 triggerElement로 돌아가거나, 가장 가까�
 
 ## 규정 준수
 
--   **742개 단위 테스트** (vitest를 통한 jsdom) 24개 테스트 파일에 걸쳐, 모두 통과
+-   **832개 단위 테스트** (vitest를 통한 jsdom) 28개 테스트 파일에 걸쳐, 모두 통과
 -   **16개 Storybook 통합 테스트**, 각 컴포넌트가 실제 Playwright 브라우저에서 렌더링되고 대화형 동작이 검증됨
 -   **내장 접근성 검사:** 모든 Storybook 스토리는 `@storybook/addon-a11y`를 통해 axe-core로 자동 감사되며, 테스트 UI에 인라인으로 표시되고 CI에서 차단됨
 -   **WCAG 2.2 AA:** 모든 Storybook 스토리에서 자동화된 axe-core 스캐닝으로 감지된 위반 및 미완료 없음 (자동화된 스캐닝은 WCAG 기준의 의미 있는 하위 집합을 다루며, 전체 사양은 아님. 수동 스크린 리더 테스트는 이 위에 있는 자연스러운 다음 단계임)
@@ -217,7 +217,7 @@ popFocusStack(); // 초점이 triggerElement로 돌아가거나, 가장 가까�
 pnpm install
 pnpm run build              # dist/ (ESM + CJS + 타입 선언)로 빌드
 pnpm run dev                # 감시 모드
-pnpm run test               # 742개 단위 테스트 실행 (vitest, jsdom)
+pnpm run test               # 832개 단위 테스트 실행 (vitest, jsdom)
 pnpm run test-storybook:run # 16개 브라우저 수준 통합 테스트 실행 (vitest + Playwright)
 pnpm run storybook          # 포트 6006에서 대화형 컴포넌트 탐색기
 pnpm run lint               # Rust 기반 린터 (oxlint, ESLint보다 50–100배 빠름)
@@ -236,7 +236,7 @@ pnpm run doc                # API 문서 빌드
 | **Playwright** | 통합 테스트를 위한 브라우저 자동화 | 프로덕션 수준 |
 | **Rolldown** _(선택 사항)_ | 미래 지향적인 번들러 (Vite 코어) | 네이티브 Rust 성능 |
 
-총: **758개 자동화된 테스트** (742개 단위 + 16개 Storybook), CI는 표준 하드웨어에서 30초 미만으로 실행됩니다.
+총: **848개 자동화된 테스트** (832개 단위 + 16개 Storybook).
 
 ---
 

@@ -79,6 +79,6 @@ We welcome contributions! To add a new template:
 
 ## See Also
 
-- [Main README](../../README.md)
-- [Documentation](../../docs/)
-- [Examples](../../examples/)
+- [Main README](../README.md)
+- [Documentation](../docs/)
+- [Examples](../examples/)

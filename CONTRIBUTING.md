@@ -34,7 +34,7 @@ tatami-a11y/
 │   ├── shared/            # Primitives (announcer, focus trap, etc.)
 │   ├── components/        # 16 accessible components
 │   └── adapters/          # Framework adapters (tatami())
-├── __tests__/             # 762 unit tests
+├── __tests__/             # 832 unit tests, plus browser/ for the real-browser check
 ├── stories/               # 16 Storybook integration tests
 ├── docs/                  # Documentation
 └── examples/              # Real-world usage examples

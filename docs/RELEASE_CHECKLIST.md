@@ -9,7 +9,7 @@ Pre-release validation for tatami-a11y v2.0 and beyond.
 ### 1. Code Quality ✅
 
 - [ ] All tests pass (`pnpm test`)
-  - Target: 762 unit tests, 0 failures
+  - Target: 832 unit tests, 0 failures
 - [ ] Integration tests pass (`pnpm test-storybook:run`)
   - Target: 16 Storybook tests, 0 failures
 - [ ] TypeScript compiles (`pnpm run typecheck`)
@@ -28,8 +28,8 @@ Pre-release validation for tatami-a11y v2.0 and beyond.
   - Single component < 5KB (gzip)
   - Component mount time < 2ms (warm)
 - [ ] Verify tree-shaking works
-  - Import single component → ~4.9KB
-  - Import all 16 components → ~22.5KB
+  - Import single component → ~3.5 KB
+  - Import all 16 components → ~15.2 KB
 - [ ] No performance regressions vs previous version
 
 ---

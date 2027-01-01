@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="120">
-      <img src="./assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
+      <img src="../../assets/logo.png" alt="tatami-a11y logo — a smiling tatami mat tile" width="100" />
     </td>
     <td>
       <h1>tatami-a11y</h1>
@@ -12,12 +12,12 @@
 [CI](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)  
 [npm version](https://www.npmjs.com/package/tatami-a11y)  
 [License: MIT](https://opensource.org/licenses/MIT)  
-[Tests: 746 passing](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)  
+[Tests: 832 passing](https://github.com/chejholloway/tatami-a11y/actions/workflows/ci.yml)  
 [Toolchain: Rust (oxlint/oxfmt)](https://oxc.rs)
 
 Primitivas e componentes UI independentes de framework, focados em acessibilidade, para JavaScript puro.
 
-**16 componentes, 6 primitivas compartilhadas, 746 testes unitários, 16 testes de integração no nível do navegador com Storybook e verificações de a11y, zero dependências em tempo de execução**, todos implementando as práticas de autoria WAI‑ARIA com conformidade WCAG 2.2 AA verificada.
+**16 componentes, 6 primitivas compartilhadas, 832 testes unitários, 16 testes de integração no nível do navegador com Storybook e verificações de a11y, zero dependências em tempo de execução**, todos implementando as práticas de autoria WAI‑ARIA com conformidade WCAG 2.2 AA verificada.
 
 ## O Problema
 
@@ -54,7 +54,7 @@ A afirmação de independência de framework foi validada com testes automatizad
 | **Vue** | ✅ Pass | ✅ Pass | ✅ Pass | ✅ Pass |
 | **Svelte** | ✅ Pass | ✅ Pass | ✅ Pass | ✅ Pass |
 
-Todos os 12 testes passaram sem necessidade de código “cola”. Dropdown funciona de forma ingênua em todos os três frameworks e também passa com um wrapper idiomático ao framework (`useRef`+`useEffect` no React, `ref`+`onMounted`/`onUnmounted` no Vue, `use:action` no Svelte). Os achados completos e a saída bruta dos testes estão em [`framework-interop-check/`](./framework-interop-check/).
+Todos os 12 testes passaram sem necessidade de código “cola”. Dropdown funciona de forma ingênua em todos os três frameworks e também passa com um wrapper idiomático ao framework (`useRef`+`useEffect` no React, `ref`+`onMounted`/`onUnmounted` no Vue, `use:action` no Svelte). Os achados completos e a saída bruta dos testes estão em [`framework-interop-check/`](../../framework-interop-check/).
 
 **Execute você mesmo:** cada um dos diretórios `framework-interop-check/react-app`, `framework-interop-check/vue-app` e `framework-interop-check/svelte-app` é um app Vite independente e instalável. `cd` para um deles, `pnpm install`, `pnpm dev` e abra a URL local impressa para clicar nos testes ingênuos e de wrapper diretamente, em vez de confiar apenas na tabela acima.
 
@@ -210,7 +210,7 @@ popFocusStack(); // o foco volta para triggerElement ou para o fallback focável
 
 ## Conformidade
 
--   **742 testes unitários** em 24 arquivos de teste (jsdom via vitest), todos passando
+-   **832 testes unitários** em 28 arquivos de teste (jsdom via vitest), todos passando
 -   **16 testes de integração no Storybook**, cada componente renderizado em um navegador real via Playwright e verificado quanto ao comportamento interativo
 -   **Checagens de a11y integradas:** cada história do Storybook é auditada automaticamente com axe‑core via `@storybook/addon-a11y`, exibida inline no UI de teste e bloqueada no CI
 -   **WCAG 2.2 AA:** zero violações e zero incompletos detectados por varredura automática axe‑core em todas as histórias (a varredura cobre um subconjunto significativo dos critérios WCAG; testes manuais com leitores de tela são a camada natural adicional)
@@ -227,7 +227,7 @@ Copy Code
 pnpm install
 pnpm run build              # Compila para dist/ (ESM + CJS + declarações de tipos)
 pnpm run dev                # Modo watch
-pnpm run test               # Executa 742 testes unitários (vitest, jsdom)
+pnpm run test               # Executa 832 testes unitários (vitest, jsdom)
 pnpm run test-storybook:run # Executa 16 testes de integração no navegador (vitest + Playwright)
 pnpm run storybook          # Explorer interativo de componentes na porta 6006
 pnpm run lint               # Linter baseado em Rust (oxlint)
@@ -246,7 +246,7 @@ pnpm run doc                # Gera documentação da API
 | **Playwright** | Automação de navegador para testes de integração | Grau de produção |
 | **Rolldown** _(opcional)_ | Bundler futuro‑pronto (núcleo Vite) | Performance nativa em Rust |
 
-Total: **758 testes automatizados** (742 unit + 16 Storybook) — CI roda em <30 s em hardware padrão.
+Total: **848 testes automatizados** (832 unit + 16 Storybook).
 
 ---
 
